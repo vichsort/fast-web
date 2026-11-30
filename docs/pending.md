@@ -20,10 +20,6 @@ Um agente lê o sistema (banco, Edge Functions, telas e fila) e entrega `docs/ed
 
 Ponto de partida, da análise do banco: corrigir o endereço no cadastro do cliente não chega às O.S. abertas (03 R3); o "iniciar" offline do parceiro que chega depois da rejeição leva a O.S. de retrabalho para em andamento (04 R2 cobre só início → envio).
 
-| Item | Repo | O que fazer |
-| --- | --- | --- |
-| Observações do cliente no técnico | front | o detalhe da O.S. do técnico mostra `clients.notes` ([decisão](decisions.md#02-clientes)); hoje chegam ao aparelho, mas nenhuma tela mostra ([screens.md](screens.md)) |
-
 ## 4. O que falta para entregar
 
 | Item | Repo | O que fazer |

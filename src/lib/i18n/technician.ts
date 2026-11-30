@@ -44,6 +44,7 @@ export const technicianTexts = {
     noAddress: 'Esta O.S. não tem endereço. Combine com o cliente pelo telefone.',
     mapLabel: 'Abrir {address} no mapa',
     client: 'Cliente',
+    clientNotes: 'Observações',
     noPhone: 'Cliente sem telefone cadastrado. Fale com o escritório.',
     team: 'Dupla',
     due: 'Prazo',

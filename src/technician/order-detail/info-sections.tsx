@@ -1,7 +1,8 @@
-// Seções de leitura do detalhe da O.S. do técnico: instruções, local (prévia de mapa) e cliente (WhatsApp e ligar).
+// Seções de leitura do detalhe da O.S. do técnico: instruções, local (prévia de mapa) e cliente (observações, WhatsApp e
+// ligar).
 import { ClipboardList, MapPin, UserRound } from 'lucide-react';
 import { AddressBlock, ContactActions } from '@/components/address-block';
-import { Section } from '@/components/section';
+import { DetailItem, DetailList, Section } from '@/components/section';
 import { formatOrderNumber } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { type TechOrder, useTechSession } from '../api';
@@ -44,6 +45,13 @@ export function ClientSection({ order }: { order: TechOrder }) {
   return (
     <Section title={t('technician.detail.client')} icon={UserRound} density="touch">
       <p className="text-base font-semibold">{order.client.name}</p>
+      {order.client.notes && (
+        <DetailList columns={1}>
+          <DetailItem label={t('technician.detail.clientNotes')}>
+            <span className="text-base leading-relaxed whitespace-pre-line">{order.client.notes}</span>
+          </DetailItem>
+        </DetailList>
+      )}
       {order.client.phone ? (
         <ContactActions phone={order.client.phone} message={whatsapp} showNumber size="lg" />
       ) : (
