@@ -19,8 +19,6 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 | Passo | Repo | O que fazer |
 | --- | --- | --- |
 | Backup | backend | o envio do dump ao R2 falhou na 1ª tentativa (`NotImplemented`) e passou na 2ª, em 2026-11-30: conferir a execução agendada de 2026-12-01 e o arquivo em `fast-backup/db/` |
-| Empresa e admin | backend | cadastrar a Fast e o platform admin direto no banco; o owner convida o time |
-| Conferências | os dois | com o owner: um convite (`invite_member`, a chave secreta na Edge Function) e o ip da auditoria (passo 6 do roteiro) |
 
 ## 6. Roteiro no celular
 
@@ -34,6 +32,7 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 | Item | Repo | O que fazer |
 | --- | --- | --- |
 | Importação de clientes (02) | backend | com o CSV real da Fast: `import_clients(p_company_id, p_rows jsonb, p_dry_run boolean, p_skip_duplicates boolean default true)`, que valida todas as linhas (inclusive o [tamanho do texto](../../fast/docs/api.md#tamanho-do-texto)), mostra os possíveis duplicados (nome normalizado e telefone iguais, no arquivo ou no banco) e os ignora por padrão, só devolve o resultado com `p_dry_run` e, sem ele, grava tudo ou nada; o primeiro endereço vira principal. Formato de `p_rows` e da saída a partir do CSV, documentado no [02](../../fast/docs/modules/02-clients.md). Migration nova (depois do deploy). Sem tela no front. Carga dos clientes em produção |
+| Empresa da Fast | backend | cadastrar a Fast e o owner dela direto no banco, como a MIG (a empresa de teste do roteiro, com o platform admin, em 2026-11-30); o owner convida o time |
 | Release 1 | os dois | `npm version major` (para `1.0.0`) nos dois repositórios ([README](../README.md#lançar)) e entrega à Fast |
 
 ## Bloqueado até o MVP

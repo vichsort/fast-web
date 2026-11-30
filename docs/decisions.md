@@ -135,7 +135,7 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 ### 06 Membros
 
 - **2026-11-04** — Membros por Edge Function, com as regras em funções do banco só da service role, que recebem `p_actor_id` e o ip. *Por quê:* convite exige a service role; o banco decide.
-- **2026-11-30** — O ip da auditoria é o `x-real-ip`, que o gateway sobrescreve (borda do hospedado e Kong local). *Por quê:* no hospedado, o `x-forwarded-for` termina num salto interno da plataforma, e os valores anteriores vêm do cliente.
+- **2026-11-30** — O ip da auditoria é o `cf-connecting-ip` no hospedado e o `x-real-ip` do Kong no local. *Por quê:* a Cloudflare recusa o pedido que já traz o `cf-connecting-ip`; a borda do hospedado tira o `x-real-ip` e o `x-forwarded-for` dela termina num salto interno.
 - **2026-11-24** — Convite só vale depois do aceite: conta nova aceita ao definir a senha pelo link; quem tem conta aceita ou recusa no app. Até o aceite, o owner vê só o nome e o email do convite (`member_invites`, só do owner), e a resposta do `invite_member` é igual para email novo e existente. *Por quê:* o convite revelava o perfil de quem é de outra empresa e permitia enumerar emails.
 - **2026-11-24** — Pendente não recebe O.S. e não conta como owner; recusado fica visível e é reaberto pelo próximo convite; pendente não expira (o owner cancela pela remoção). *Por quê:* técnico que nunca entra deixaria O.S. presa; o owner sabe o que houve.
 - **2026-11-24** — Um vínculo aceito por pessoa: o convite a quem está ativo em outra empresa fica escondido até ela sair de lá. *Por quê:* o app não troca de empresa.
