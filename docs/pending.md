@@ -24,7 +24,6 @@ Ponto de partida, da análise do banco: corrigir o endereço no cadastro do clie
 
 | Item | Repo | O que fazer |
 | --- | --- | --- |
-| Backup (07) | backend | GitHub Action diária: `pg_dump` criptografado com `age` e cópia incremental das fotos para o bucket de backup no R2 ([07](../../fast/docs/modules/07-backup.md)); restauração de teste executada, com o passo a passo em [operations.md](../../fast/docs/operations.md#backup) |
 | Testes no PC | — | [C1 e C2](e2e.md#no-pc), com o backend local |
 
 ## 5. Publicar
@@ -35,6 +34,7 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 | --- | --- | --- |
 | Supabase e R2 | backend | na conta do usuário; um projeto no Supabase Free (produção), região São Paulo; buckets `execution-photos` e de backup no R2; no de backup, trava de retenção de 30 dias ([07](../../fast/docs/modules/07-backup.md) R5); no `execution-photos`, `incoming/` expira em 1 dia, CORS para a origem do Pages (`PUT` e `GET`, header `content-type`; [operations.md](../../fast/docs/operations.md#primeiro-deploy)) e, se o R2 permitir, limite de tamanho de objeto (a URL de PUT assina só o `host`: aceita 20 MB e qualquer tipo); secrets das Edge Functions |
 | Auth | backend | cadastro público e anônimo fechados; sem SMTP; `site_url` do Pages (`*.pages.dev`); `secure_password_change` e senha mínima de 6, no painel e no `config.toml` |
+| Backup | backend | secrets do GitHub ([nomes](../../fast/docs/operations.md#segredos)); primeira execução real (`workflow_dispatch`) e conferência do dump no R2 |
 | `npm run deploy` | backend | depois dele, migrations só por acréscimo: atualizar a linha "Status" do CLAUDE.md do backend |
 | Empresa e admin | backend | cadastrar a Fast e o platform admin direto no banco; o owner convida o time |
 | Cloudflare Pages | front | produção da `main`, ligada ao Supabase de produção ([decisão](decisions.md#build-e-versão)) |
