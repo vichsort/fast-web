@@ -18,10 +18,9 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 
 | Passo | Repo | O que fazer |
 | --- | --- | --- |
-| `npm run deploy` | backend | depois dele, migrations só por acréscimo: atualizar a linha "Status" do CLAUDE.md do backend |
-| Backup | backend | primeira execução real (`workflow_dispatch`) e conferência do dump no R2; só depois do deploy, porque antes do primeiro `db push` o schema `supabase_migrations` não existe e o dump do histórico falha |
+| Backup | backend | o envio do dump ao R2 falhou na 1ª tentativa (`NotImplemented`) e passou na 2ª, em 2026-11-30: conferir a execução agendada de 2026-12-01 e o arquivo em `fast-backup/db/` |
 | Empresa e admin | backend | cadastrar a Fast e o platform admin direto no banco; o owner convida o time |
-| Conferências | os dois | as Edge Functions publicadas aceitam o header `x-client-version` (REST, RPC e Auth já aceitam); ip da auditoria (passo 6 do roteiro); a chave publicável (`sb_publishable_…`, no lugar da anon) funciona no login, no `/link` sem sessão e nas Edge Functions, e uma função chamada sem sessão responde `not_authenticated` com CORS (no local, o gateway troca a chave por um JWT anon; no hospedado, conferir); depois, chaves legadas desligadas no painel (Settings > API Keys) e tudo de novo; privilégios de tabelas e funções iguais aos do local (o projeto foi criado com as opções padrão da Data API) |
+| Conferências | os dois | com o owner: um convite (`invite_member`, a chave secreta na Edge Function) e o ip da auditoria (passo 6 do roteiro); depois, chaves legadas desligadas no painel (Settings > API Keys), login, `/link` e as Edge Functions de novo |
 
 ## 6. Roteiro no celular
 
