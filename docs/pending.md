@@ -34,7 +34,7 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 
 | Passo | Repo | O que fazer |
 | --- | --- | --- |
-| Supabase e R2 | backend | na conta do usuário; um projeto no Supabase Free (produção), região São Paulo; buckets `execution-photos` e de backup no R2; no de backup, trava de retenção de 30 dias ([07](../../fast/docs/modules/07-backup.md) R5); no `execution-photos`, `incoming/` expira em 1 dia e, se o R2 permitir, limite de tamanho de objeto (a URL de PUT assina só o `host`: aceita 20 MB e qualquer tipo); secrets das Edge Functions |
+| Supabase e R2 | backend | na conta do usuário; um projeto no Supabase Free (produção), região São Paulo; buckets `execution-photos` e de backup no R2; no de backup, trava de retenção de 30 dias ([07](../../fast/docs/modules/07-backup.md) R5); no `execution-photos`, `incoming/` expira em 1 dia, CORS para a origem do Pages (`PUT` e `GET`, header `content-type`; [operations.md](../../fast/docs/operations.md#primeiro-deploy)) e, se o R2 permitir, limite de tamanho de objeto (a URL de PUT assina só o `host`: aceita 20 MB e qualquer tipo); secrets das Edge Functions |
 | Auth | backend | cadastro público e anônimo fechados; sem SMTP; `site_url` do Pages (`*.pages.dev`); `secure_password_change` e senha mínima de 6, no painel e no `config.toml` |
 | `npm run deploy` | backend | depois dele, migrations só por acréscimo: atualizar a linha "Status" do CLAUDE.md do backend |
 | Empresa e admin | backend | cadastrar a Fast e o platform admin direto no banco; o owner convida o time |
