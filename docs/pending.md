@@ -30,7 +30,7 @@ Ponto de partida, da análise do banco: corrigir o endereço no cadastro do clie
 | --- | --- | --- |
 | Backup (07) | backend | GitHub Action diária: `pg_dump` criptografado com `age` e cópia incremental das fotos para o bucket de backup no R2 ([07](../../fast/docs/modules/07-backup.md)); restauração de teste executada, com o passo a passo em [operations.md](../../fast/docs/operations.md#backup) |
 | Testes no PC | — | [C1 e C2](e2e.md#no-pc), com o backend local |
-| Versões fixas | os dois | todas as dependências na versão exata (sem `^`/`~`), na mais recente que passa nos testes; o CLI do Supabase entra como dependência do backend (hoje é global: a 2.117 gera o `database.types.ts` em outro formato que a 3.x usada no outro PC) |
+| Versões fixas | os dois | todas as dependências na versão exata (sem `^`/`~`), na mais recente da versão principal atual que passa nos testes; o CLI do Supabase entra como dependência do backend, na 3.x ([decisão](decisions.md#build-e-versão)) |
 | E2E instáveis | front | `office/member-links.spec.ts`: o `login()` segue para `/office/members` sem esperar o `/office`, e o POST do login é abortado; `technician/auto-update.spec.ts`: espera o envio da fila por 30 s, mas o runner acorda pelo timer, até 1 min |
 
 ## 5. Publicar
@@ -39,7 +39,7 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 
 | Passo | Repo | O que fazer |
 | --- | --- | --- |
-| Supabase e R2 | backend | na conta do usuário; um projeto no Supabase Free (produção), região São Paulo; buckets `execution-photos` e de backup no R2; no `execution-photos`, `incoming/` expira em 1 dia e, se o R2 permitir, limite de tamanho de objeto (a URL de PUT assina só o `host`: aceita 20 MB e qualquer tipo); secrets das Edge Functions |
+| Supabase e R2 | backend | na conta do usuário; um projeto no Supabase Free (produção), região São Paulo; buckets `execution-photos` e de backup no R2; no de backup, trava de retenção de 30 dias ([07](../../fast/docs/modules/07-backup.md) R5); no `execution-photos`, `incoming/` expira em 1 dia e, se o R2 permitir, limite de tamanho de objeto (a URL de PUT assina só o `host`: aceita 20 MB e qualquer tipo); secrets das Edge Functions |
 | Auth | backend | cadastro público e anônimo fechados; sem SMTP; `site_url` do Pages (`*.pages.dev`); `secure_password_change` e senha mínima de 6, no painel e no `config.toml` |
 | `npm run deploy` | backend | depois dele, migrations só por acréscimo: atualizar a linha "Status" do CLAUDE.md do backend |
 | Empresa e admin | backend | cadastrar a Fast e o platform admin direto no banco; o owner convida o time |
@@ -80,4 +80,5 @@ Decisão do P.O.: nada daqui é feito antes de o MVP fechar. Pedido novo entra n
 | `accepted_at` sem default | hoje `default now()` até no vínculo pendente; um trigger preenche só quando `accepted` |
 | Dashboard pelo índice parcial | `and o.status not in ('approved', 'cancelled')` no `get_dashboard`, que hoje lê todas as O.S. da empresa |
 | Motivo obrigatório numa função | `require_reason(p_reason)` no lugar das 4 cópias (endereço, cliente, O.S., membro) |
+| Versão principal nova das dependências | `typescript`, `vitest` e as outras que tiverem versão principal nova (2026-11-30) |
 | Seletor de empresa | quem tem vínculo aceito em mais de uma empresa escolhe em qual entra; quando houver a segunda empresa cliente |
