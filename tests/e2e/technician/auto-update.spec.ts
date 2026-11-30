@@ -10,6 +10,9 @@ import { serveDist } from '../support/static-server';
 
 const START = '**/rest/v1/rpc/start_execution';
 
+// O envio chega pelo timer da fila, que espera até 1 min (abaixo).
+test.setTimeout(2 * 60_000);
+
 const registration = (page: Page) =>
   page.evaluate(async () => {
     const r = await navigator.serviceWorker.getRegistration();
@@ -74,9 +77,10 @@ test('versão nova entra sozinha na troca de tela, com um envio na fila, que che
     await expect.poll(async () => (await registration(page)).waiting).toBe(false);
     expect((await readStore<{ type: string }>(page, 'queue')).map((i) => i.type)).toEqual(['start']);
 
-    // O sinal volta: o envio guardado chega.
+    // O sinal volta: o envio guardado chega. Nada avisa o app da volta, e a fila acorda pelo próprio timer, que espera
+    // até 1 min (queue.md, Q7).
     await context.unroute(START);
-    await expect.poll(async () => (await serverOrder(order.id)).status, { timeout: 30_000 }).toBe('in_progress');
+    await expect.poll(async () => (await serverOrder(order.id)).status, { timeout: 75_000 }).toBe('in_progress');
   } finally {
     await context.close();
     await server.close();
