@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { forgetInviteAttempts, supabaseUrl } from './backend';
 
 /**
- * Sem o stack local do backend, nada aqui faz sentido: avisa antes de rodar o primeiro teste. A chave de serviço do
+ * Sem o stack local do backend, nada aqui faz sentido: avisa antes de rodar o primeiro teste. A chave secreta do
  * stack local (só para criar usuários de teste, `support/backend.ts`) vem do `supabase status` e chega aos workers
  * pelo ambiente.
  */
@@ -11,7 +11,7 @@ export default async function globalSetup() {
   try {
     const res = await fetch(`${supabaseUrl}/auth/v1/health`);
     if (res.ok) {
-      process.env.E2E_SERVICE_ROLE_KEY ??= serviceRoleKey();
+      process.env.E2E_SECRET_KEY ??= secretKey();
       await forgetInviteAttempts();
       return;
     }
@@ -23,13 +23,13 @@ export default async function globalSetup() {
   );
 }
 
-function serviceRoleKey(): string {
+function secretKey(): string {
   const env = execFileSync('npx', ['supabase', 'status', '-o', 'env'], {
     cwd: resolve(process.cwd(), '../fast'),
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'ignore'],
   });
-  const key = /^SERVICE_ROLE_KEY="?([^"\n]+)"?$/m.exec(env)?.[1];
-  if (!key) throw new Error('SERVICE_ROLE_KEY ausente no `supabase status` de ../fast.');
+  const key = /^SECRET_KEY="?([^"\n]+)"?$/m.exec(env)?.[1];
+  if (!key) throw new Error('SECRET_KEY ausente no `supabase status` de ../fast.');
   return key;
 }

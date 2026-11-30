@@ -7,7 +7,7 @@ import type { Database } from '../../../src/lib/database.types';
 
 const env = { ...loadEnv('production', process.cwd(), 'VITE_'), ...process.env };
 export const supabaseUrl = env.VITE_SUPABASE_URL ?? '';
-const anonKey = env.VITE_SUPABASE_ANON_KEY ?? '';
+const publishableKey = env.VITE_SUPABASE_ANON_KEY ?? '';
 
 /** Senha de todos os usuários do seed. */
 export const PASSWORD = 'senha-local';
@@ -22,7 +22,7 @@ export const users = {
 type Client = SupabaseClient<Database>;
 
 export async function signIn(email: string, password = PASSWORD): Promise<{ client: Client; userId: string }> {
-  const client = createClient<Database>(supabaseUrl, anonKey, { auth: { persistSession: false } });
+  const client = createClient<Database>(supabaseUrl, publishableKey, { auth: { persistSession: false } });
   const { data, error } = await client.auth.signInWithPassword({ email, password });
   if (error) throw new Error(`login de ${email} no stack local falhou: ${error.message}`);
   return { client, userId: data.user.id };
@@ -125,9 +125,9 @@ export async function cancelOrder(orderId: string, reason: string) {
 /** Técnico novo, só do teste, na empresa da Fast: usuário pela chave de serviço, vínculo pelo convite do owner (06). */
 /** Cliente com a chave de serviço (passa por cima do RLS), só para preparar o que a tela não cria. */
 function adminClient(): Client {
-  const serviceKey = process.env.E2E_SERVICE_ROLE_KEY;
-  if (!serviceKey) throw new Error('E2E_SERVICE_ROLE_KEY ausente: o globalSetup não leu a chave do stack local.');
-  return createClient<Database>(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+  const secretKey = process.env.E2E_SECRET_KEY;
+  if (!secretKey) throw new Error('E2E_SECRET_KEY ausente: o globalSetup não leu a chave do stack local.');
+  return createClient<Database>(supabaseUrl, secretKey, { auth: { persistSession: false } });
 }
 
 /**
