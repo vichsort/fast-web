@@ -22,7 +22,7 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 | `npm run deploy` | backend | depois dele, migrations só por acréscimo: atualizar a linha "Status" do CLAUDE.md do backend |
 | Empresa e admin | backend | cadastrar a Fast e o platform admin direto no banco; o owner convida o time |
 | Cloudflare Pages | front | conferir o build da `main` nova no `fast-cqh.pages.dev` |
-| Conferências | os dois | o hospedado aceita o header `x-client-version` em REST, RPC, Auth e Edge Functions (se recusar, nada funciona); ip da auditoria (passo 6 do roteiro); `GET /auth/v1/settings` e `signup` respondendo `signup_disabled`; `_headers` com `curl -I`; Realtime sem tabela na publicação; bundle só com a URL e a chave publicável, sem source map e sem `/dev`; a chave publicável (`sb_publishable_…`, no lugar da anon) funciona no login, no `/link` sem sessão e nas Edge Functions; privilégios de tabelas e funções iguais aos do local (o projeto foi criado com as opções padrão da Data API) |
+| Conferências | os dois | as Edge Functions publicadas aceitam o header `x-client-version` (REST, RPC e Auth já aceitam); ip da auditoria (passo 6 do roteiro); `GET /auth/v1/settings` e `signup` respondendo `signup_disabled`; `_headers` com `curl -I`; bundle só com a URL e a chave publicável, sem source map e sem `/dev`; a chave publicável (`sb_publishable_…`, no lugar da anon) funciona no login, no `/link` sem sessão e nas Edge Functions; privilégios de tabelas e funções iguais aos do local (o projeto foi criado com as opções padrão da Data API) |
 
 ## 6. Roteiro no celular
 
