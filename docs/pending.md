@@ -8,16 +8,9 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 
 | # | Etapa | Termina quando |
 | --- | --- | --- |
-| 4 | [O que falta para entregar](#4-o-que-falta-para-entregar) | backup pronto e os testes no PC feitos |
 | 5 | [Publicar](#5-publicar) | o app e o backend no ar (versão `0.x`), conferidos |
 | 6 | [Roteiro no celular](#6-roteiro-no-celular) | roteiro verde num Android real, com o app publicado |
 | 7 | [Entrega](#7-entrega) | clientes carregados, versão `1.0.0` entregue à Fast: **MVP fechado** |
-
-## 4. O que falta para entregar
-
-| Item | Repo | O que fazer |
-| --- | --- | --- |
-| Testes no PC | — | [C1 e C2](e2e.md#no-pc), com o backend local |
 
 ## 5. Publicar
 
