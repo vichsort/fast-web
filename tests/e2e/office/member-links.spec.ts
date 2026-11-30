@@ -35,6 +35,7 @@ test('convite pela tela: o link define a senha, aceita e entra; antes disso, o t
   const email = `convite-${tag}@fast.test`;
 
   await login(page, users.owner);
+  await expect(page).toHaveURL(/\/office$/);
   await page.goto('/office/members');
   await page.getByRole('button', { name: t('office.members.invite') }).click();
   await page.getByLabel(t('office.members.name')).fill(name);
@@ -86,6 +87,7 @@ test('link de senha pela tela: o membro define uma senha nova e a antiga deixa d
   const name = profile.data?.full_name ?? '';
 
   await login(page, users.owner);
+  await expect(page).toHaveURL(/\/office$/);
   await page.goto('/office/members');
   await page.getByRole('button', { name: `${t('office.common.more')}: ${name}` }).click();
   await page.getByRole('menuitem', { name: t('office.members.passwordLink') }).click();
