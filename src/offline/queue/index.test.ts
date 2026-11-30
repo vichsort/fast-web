@@ -25,6 +25,7 @@ describe('queue module', () => {
         'dismissRefusal',
         'enqueueMaterials',
         'enqueueStart',
+        'enqueueStrandedDrafts',
         'enqueueSubmit',
         'listRefusals',
         'pendingCount',

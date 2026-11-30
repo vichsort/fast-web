@@ -52,6 +52,8 @@ async function ensureDraft(key: string, fields: DraftFields): Promise<LocalDraft
     clientStartedAt: attemptId ? null : queuedStart(orderId),
     state: 'editing',
     refusal: null,
+    // Para nomear a O.S. em Pendências se ela sair do aparelho antes do envio (enqueueStrandedDrafts).
+    order: cachedSnapshot(orderId),
     createdAt: nowIso(),
     updatedAt: nowIso(),
   };
@@ -126,6 +128,7 @@ export const actions: Omit<
         clientStartedAt: at,
         state: 'editing',
         refusal: null,
+        order: snapshot(order),
         createdAt: at,
         updatedAt: at,
       });

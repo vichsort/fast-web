@@ -32,7 +32,7 @@ Implementação no aparelho da fila descrita em [offline.md](../../fast/docs/off
 
 ## Rascunho
 
-O rascunho (`drafts`) é editado pela tela até o técnico tocar em "Enviar"; aí vira `queued` e entra na fila (Q4). Recusado por regra, fica `refused`, visível com o motivo, até o técnico apagar ([offline.md](../../fast/docs/offline.md#recusa-definitiva)). Fotos são das telas e do módulo de fotos ([photos.md](photos.md)); a fila só lê, marca `uploaded` e apaga.
+O rascunho (`drafts`) é editado pela tela até o técnico tocar em "Enviar"; aí vira `queued` e entra na fila (Q4). Recusado por regra, fica `refused`, visível com o motivo, até o técnico apagar ([offline.md](../../fast/docs/offline.md#recusa-definitiva)). Rascunho de tentativa nova, com foto ou texto, de uma O.S. que a leitura da lista com sinal não traz mais (o técnico saiu dela, ou ela passou da janela das encerradas) entra na fila sozinho, com a hora da última edição no lugar do toque (Q5), e o servidor decide (`enqueueStrandedDrafts`); recusado, fica em Pendências com "mandar ao escritório". O retrato da O.S. (`OrderSnapshot`) vai no rascunho desde que ele é criado, para nomeá-la depois. Fotos são das telas e do módulo de fotos ([photos.md](photos.md)); a fila só lê, marca `uploaded` e apaga.
 
 ## Service worker
 

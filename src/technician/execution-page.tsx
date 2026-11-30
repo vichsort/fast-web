@@ -35,7 +35,7 @@ import {
   useTimeZone,
   withAlerts,
 } from './api';
-import { sendNotice } from './derive';
+import { draftHasContent, type ExecutionOutcome, executionOutcome, sendNotice } from './derive';
 import { RejectedNotice } from './order-detail/notices';
 import { ActionBar } from './parts';
 import { defaultParticipants, SubmissionForm } from './submission-form';
@@ -45,6 +45,7 @@ export function ExecutionPage() {
   const { orderId } = useParams({ from: '/technician/orders/$orderId/execution' });
   const query = useTechOrder(orderId);
   const pending = usePendingItems().data ?? [];
+  const saved = useDraft(draftKey.attempt(orderId));
   if (query.isPending) return <LoadingDetail />;
   // Com falha de rede (conectado sem dados), a leitura guardada continua na tela; o erro, só sem ela.
   if (query.data === undefined)
@@ -53,8 +54,8 @@ export function ExecutionPage() {
   const queuedSubmit = pending.some(
     (i) => i.order_id === orderId && i.kind === 'submit' && ['sending', 'waiting', 'queued'].includes(i.state),
   );
-  // 04, R2/R4: tentativa nova sai de open, in_progress ou rejected; nos outros status a tela leva ao complemento.
-  if (!order || !['open', 'in_progress', 'rejected'].includes(order.status) || queuedSubmit) {
+  const outcome = order ? executionOutcome(order.status, { hasDraft: draftHasContent(saved), queuedSubmit }) : null;
+  if (!order || !outcome) {
     return (
       <EmptyState
         bordered
@@ -72,10 +73,18 @@ export function ExecutionPage() {
       />
     );
   }
-  return <Execution order={order} />;
+  return <Execution order={order} outcome={outcome} />;
 }
 
-function Execution({ order }: { order: TechOrder }) {
+/** Fora de "tentativa nova", o aviso do que o envio do rascunho vira no servidor. */
+function OutcomeNotice({ outcome }: { outcome: ExecutionOutcome }) {
+  if (outcome === 'attempt') return null;
+  return (
+    <Notice layout="stacked" tone="warning" icon={TriangleAlert} title={t(`technician.execution.outcome.${outcome}`)} />
+  );
+}
+
+function Execution({ order, outcome }: { order: TechOrder; outcome: ExecutionOutcome }) {
   const navigate = useNavigate();
   const TZ = useTimeZone();
   const offline = useOffline();
@@ -105,6 +114,7 @@ function Execution({ order }: { order: TechOrder }) {
       />
 
       {lastRejected && <RejectedNotice attempt={lastRejected} />}
+      <OutcomeNotice outcome={outcome} />
 
       {order.startedHere ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card px-3.5 py-3 text-sm">
@@ -120,23 +130,26 @@ function Execution({ order }: { order: TechOrder }) {
           )}
         </div>
       ) : (
-        <Notice
-          layout="stacked"
-          tone="warning"
-          icon={Clock}
-          title={t('technician.execution.notStarted')}
-          action={
-            <Button
-              variant="outline"
-              className="h-10 bg-card"
-              onClick={() => void act(start(order), t('technician.execution.startNow'))}
-            >
-              {t('technician.execution.startNow')}
-            </Button>
-          }
-        >
-          {t('technician.execution.notStartedHint')}
-        </Notice>
+        // Fora de tentativa nova, iniciar seria recusado (04, R1): o rascunho só vai.
+        outcome === 'attempt' && (
+          <Notice
+            layout="stacked"
+            tone="warning"
+            icon={Clock}
+            title={t('technician.execution.notStarted')}
+            action={
+              <Button
+                variant="outline"
+                className="h-10 bg-card"
+                onClick={() => void act(start(order), t('technician.execution.startNow'))}
+              >
+                {t('technician.execution.startNow')}
+              </Button>
+            }
+          >
+            {t('technician.execution.notStartedHint')}
+          </Notice>
+        )
       )}
 
       <SubmissionForm
@@ -169,6 +182,7 @@ function Execution({ order }: { order: TechOrder }) {
         open={review}
         onOpenChange={setReview}
         order={order}
+        outcome={outcome}
         draft={draft}
         offline={offline}
         onSend={async () => {
@@ -197,6 +211,7 @@ function ReviewPanel({
   open,
   onOpenChange,
   order,
+  outcome,
   draft,
   offline,
   onSend,
@@ -204,6 +219,7 @@ function ReviewPanel({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   order: TechOrder;
+  outcome: ExecutionOutcome;
   draft: Draft;
   offline: boolean;
   onSend: () => void;
@@ -242,11 +258,12 @@ function ReviewPanel({
           }}
         >
           {offline ? <CloudUpload className="size-5" /> : <Send className="size-5" />}
-          {t('technician.execution.send')}
+          {outcome === 'attempt' ? t('technician.execution.send') : t('technician.execution.sendDraft')}
         </Button>
       }
     >
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4 text-sm">
+        <OutcomeNotice outcome={outcome} />
         {rejection && (
           <p className="flex items-start gap-2 font-medium">
             <MessageSquareWarning aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />

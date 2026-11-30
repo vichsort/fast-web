@@ -6,7 +6,7 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 
 - **2026-11-24** — **Escopo travado até o MVP, por decisão do P.O.:** só se trabalha no que está em [pending.md](pending.md), na ordem das etapas. Pedido novo fora delas vai para "Bloqueado até o MVP" e não é implementado, nem por agente, nem "só uma coisinha". *Por quê:* os repositórios estão crescendo mais rápido que o produto; fechar o MVP vem antes de qualquer melhoria.
 - **2026-11-25** — **Etapas até o MVP refeitas pelo P.O.:** a análise do banco também procura melhoria de schema, e o diagrama vira o fechamento da etapa 2, sobre o banco já corrigido; entra a etapa dos casos de borda antes do deploy; celular e entrega viram etapas separadas. *Por quê:* entender e discutir o banco antes de desenhá-lo, e achar bug de banco enquanto as migrations ainda se editam no lugar.
-- **2026-11-30** — **Casos de borda lidos pelo P.O.:** os dois bugs do [edges.md](edges.md#bugs) são corrigidos antes do deploy; as outras 8 dúvidas ficam como estão, e o edges.md as lista como regra. *Por quê:* são raras e situacionais; resolvê-las atrasaria o MVP.
+- **2026-11-30** — **Casos de borda lidos pelo P.O.:** os dois bugs do [edges.md](edges.md) são corrigidos antes do deploy; as outras 8 dúvidas ficam como estão, e o edges.md as lista como regra. *Por quê:* são raras e situacionais; resolvê-las atrasaria o MVP.
 - **2026-11-24** — Docs enxutos: decisão vigente em uma ou duas linhas, sem histórico; o que o código ou o cabeçalho de um teste já diz não se repete em doc. *Por quê:* cada comportamento chegava a mexer em seis docs, e o mesmo fato vivia em três lugares.
 
 ## Front
@@ -50,6 +50,7 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 - **2026-11-19** — Enviar sempre põe na fila e volta ao detalhe; o aviso é neutro ("ficou guardado e sobe sozinho") até a resposta. *Por quê:* um caminho só, com ou sem sinal; "com sinal" é só o último pedido que deu certo.
 - **2026-11-24** — Envio recusado tem "Mandar ao escritório" (Web Share com resumo e fotos) como botão principal; Pendências nomeia a O.S. por um retrato gravado no item. *Por quê:* a prova de quem foi tirado da O.S. só existia no celular, sem nome.
 - **2026-11-24** — Depois de um retrabalho, a prova é a soma das tentativas, e as telas dizem isso. *Por quê:* refotografar tudo é impossível às vezes, e o banco não cobraria.
+- **2026-11-30** — Rascunho da execução (foto ou texto) de O.S. que passou a aguardando, aprovada ou cancelada ainda vai, com o aviso do que vira (complemento, tardio, registrado sem revisão); o de O.S. que saiu do aparelho entra na fila sozinho e, recusado, fica em Pendências com "mandar ao escritório". *Por quê:* nenhuma prova fica presa no aparelho (04 R4, R19), e a foto da câmera do app não está na galeria; decisão do P.O. sobre o [edges.md](edges.md).
 - **2026-11-23** — Toast no topo, abaixo da área segura. *Por quê:* embaixo, cobria a barra de ação logo depois de enviar.
 
 ### Componentes

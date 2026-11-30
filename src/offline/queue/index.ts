@@ -3,7 +3,7 @@
 export { ApiError, type ErrorClass } from '@/lib/errors';
 export type { Clock, PhotoRef, QueueApi, QueueLock } from './api';
 export { clearUser, dismissRefusal, listRefusals, pendingCount, retryBlocked } from './device';
-export { enqueueMaterials, enqueueStart, enqueueSubmit } from './enqueue';
+export { enqueueMaterials, enqueueStart, enqueueStrandedDrafts, enqueueSubmit } from './enqueue';
 export { QUEUE_LOCK_NAME, webLock } from './lock';
 export { processQueue, type QueueDeps, type QueueStatus, wakeNetworkWaits } from './processor';
 export { createSupabaseQueueApi, type QueueApiOptions, type QueueSupabaseClient } from './supabase-api';

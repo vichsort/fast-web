@@ -46,16 +46,40 @@ export async function enqueueSubmit(
     if (!draft || draft.userId !== item.userId) throw new Error(`draft ${item.draftId} not found for this user`);
     if (draft.state === 'queued') return;
     if (draft.state !== 'editing') throw new Error(`draft ${item.draftId} is ${draft.state}`);
-    await db.drafts.update(draft.id, { state: 'queued', order: item.order, updatedAt: new Date().toISOString() });
+    const order = item.order ?? draft.order;
+    await db.drafts.update(draft.id, { state: 'queued', order, updatedAt: new Date().toISOString() });
     await db.queue.add({
       userId: draft.userId,
       orderId: draft.orderId,
       type: 'submit',
       payload: { draftId: draft.id, clientSubmittedAt: item.clientSubmittedAt, stagedPhotoIds: [] },
-      order: item.order,
+      order,
       ...fresh(),
     });
   });
+}
+
+/**
+ * Rascunho de tentativa nova, com foto ou texto, de uma O.S. que saiu do aparelho (o técnico foi tirado dela, ou ela saiu da janela das
+ * encerradas): entra na fila sozinho, com a hora da última edição, e o servidor decide (04, R4, R19). Recusado, fica
+ * em Pendências com "mandar ao escritório". `orderIds`: as O.S. que a leitura com sinal trouxe. Devolve quantos entraram.
+ */
+export async function enqueueStrandedDrafts(db: FastDb, { userId, orderIds }: { userId: string; orderIds: string[] }) {
+  const read = new Set(orderIds);
+  const stranded = await db.drafts
+    .where('userId')
+    .equals(userId)
+    .filter((d) => d.state === 'editing' && d.supplementsExecutionId === null && !read.has(d.orderId))
+    .toArray();
+  let count = 0;
+  for (const draft of stranded) {
+    // Rascunho só com o "Iniciar" não tem o que enviar (derive.ts, draftHasContent).
+    const photos = await db.photos.where('draftId').equals(draft.id).count();
+    if (photos === 0 && !draft.description.trim()) continue;
+    await enqueueSubmit(db, { userId, draftId: draft.id, clientSubmittedAt: draft.updatedAt });
+    count++;
+  }
+  return count;
 }
 
 /**

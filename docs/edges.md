@@ -1,12 +1,6 @@
 # Casos de borda
 
-O P.O. lê isto antes de testar: o que vai parecer bug e é regra. Lido em 2026-11-30: os dois bugs marcados viraram itens da etapa 3 do [pending.md](pending.md) (o que falta corrigir está em [Bugs](#bugs)); as outras dúvidas foram aceitas como estão ([decisão](decisions.md#processo)) e estão em [É regra](#é-regra).
-
-## Bugs
-
-| Onde | Situação | O que acontece | Tipo e proposta | Código |
-| --- | --- | --- | --- | --- |
-| Técnico e offline | Técnico tirou fotos na execução e ainda não tocou "Enviar"; nisso o parceiro envia, o escritório aprova ou cancela, ou o tira da O.S., e o celular relê com sinal | a O.S. passa a "Aguardando", "Aprovada" ou "Cancelada" (ou some), a execução diz "Esta O.S. não aceita envio novo agora", e o rascunho com as fotos fica inacessível: não aparece em Pendências nem tem "mandar ao escritório". Foto da câmera do app não está na galeria. O banco aceitaria (vira complemento ou fica registrada) | provável bug (04 R4 e R19: nenhuma prova fica presa no aparelho): deixar enviar o rascunho mesmo assim, ou listá-lo em Pendências com compartilhar e apagar. S–M | `technician/execution-page.tsx:55`, `order-detail/primary-action.tsx:31-40`, `technician/derive.ts:127` |
+O P.O. lê isto antes de testar: o que vai parecer bug e é regra. Lido em 2026-11-30: os dois bugs que o P.O. marcou foram corrigidos; as outras dúvidas foram aceitas como estão ([decisão](decisions.md#processo)) e estão em [É regra](#é-regra).
 
 ## É regra
 

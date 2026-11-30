@@ -8,19 +8,10 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 
 | # | Etapa | Termina quando |
 | --- | --- | --- |
-| 3 | [Casos de borda](#3-casos-de-borda) | `docs/edges.md` entregue e lido pelo P.O.; o que ele marcou como bug está corrigido |
 | 4 | [O que falta para entregar](#4-o-que-falta-para-entregar) | backup pronto e os testes no PC feitos |
 | 5 | [Publicar](#5-publicar) | o app e o backend no ar (versão `0.x`), conferidos |
 | 6 | [Roteiro no celular](#6-roteiro-no-celular) | roteiro verde num Android real, com o app publicado |
 | 7 | [Entrega](#7-entrega) | clientes carregados, versão `1.0.0` entregue à Fast: **MVP fechado** |
-
-## 3. Casos de borda
-
-O P.O. leu o [edges.md](edges.md) e marcou dois bugs; falta um ([decisão](decisions.md#processo)).
-
-| Item | Repo | O que fazer |
-| --- | --- | --- |
-| Rascunho preso no aparelho | front | o rascunho da execução de uma O.S. que não aceita mais envio novo (aguardando, aprovada, cancelada, ou o técnico saiu dela) pode ser enviado, e o servidor decide (04 R4, R19); recusado, cai em Pendências com "mandar ao escritório" ([edges.md](edges.md#bugs)) |
 
 ## 4. O que falta para entregar
 

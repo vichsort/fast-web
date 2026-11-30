@@ -8,6 +8,7 @@ import { photoUrls } from '@/lib/orders-query';
 import { supabase } from '@/lib/supabase';
 import type { OrderDetail, PendingItem, SyncState } from '@/lib/views';
 import { db } from '@/offline/db';
+import { enqueueStrandedDrafts } from '@/offline/queue';
 import { pruneSeenPhotos, saveSeenPhotos } from '@/offline/seen-photos';
 import {
   closedCutoff,
@@ -21,7 +22,7 @@ import {
 import type { Draft, MyOrder, Read, TechOrder, TechSession } from '../types';
 import { current } from './context';
 import { parseDraftKey, photoData, seenPhotoUrl, useLocal } from './local';
-import { markOnline, useRunner } from './runner';
+import { markOnline, queued, useRunner } from './runner';
 import { TECHNICIAN_ORDER_SELECT } from './select';
 
 /** Leitura que marca o sinal: deu certo, há sinal; falhou por rede, não há (Q7). */
@@ -53,6 +54,10 @@ async function fetchOrders(): Promise<OrderDetail[]> {
     current().userId,
     rows.map((r) => r.id),
   );
+  // O rascunho de uma O.S. que saiu do aparelho não fica preso nele: vai à fila, e o servidor decide (queue.md).
+  void enqueueStrandedDrafts(db, { userId: current().userId, orderIds: rows.map((r) => r.id) }).then((count) => {
+    if (count > 0) queued();
+  });
   return rows.map((row) => toOrderDetail(row, now));
 }
 

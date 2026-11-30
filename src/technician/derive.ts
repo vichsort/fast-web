@@ -286,6 +286,31 @@ export function sendNotice(result: 'sent' | 'queued', offline: boolean): 'sentTo
   return offline ? 'queuedToast' : 'storedToast';
 }
 
+/** Rascunho com o que enviar: foto ou texto. O "Iniciar" sozinho também cria um, vazio (actions.ts, start). */
+export function draftHasContent(draft: { description: string; photos: unknown[] } | null): boolean {
+  return draft !== null && (draft.photos.length > 0 || draft.description.trim() !== '');
+}
+
+/** O que o envio da execução vira no servidor: tentativa nova, complemento, complemento tardio ou anulado. */
+export type ExecutionOutcome = 'attempt' | 'supplement' | 'lateSupplement' | 'voided';
+
+/**
+ * A execução aceita tentativa nova em open, in_progress e rejected (04, R2). Nos outros status, só o rascunho que já
+ * estava no aparelho, que o servidor recebe como complemento (R4), complemento tardio (R11) ou anulado (R19): nenhuma
+ * prova fica presa no aparelho. Com um envio já na fila, nada. `null`: a execução não abre.
+ */
+export function executionOutcome(
+  status: OrderDetail['status'],
+  { hasDraft, queuedSubmit }: { hasDraft: boolean; queuedSubmit: boolean },
+): ExecutionOutcome | null {
+  if (queuedSubmit) return null;
+  if (status === 'open' || status === 'in_progress' || status === 'rejected') return 'attempt';
+  if (!hasDraft) return null;
+  if (status === 'pending_approval') return 'supplement';
+  if (status === 'approved') return 'lateSupplement';
+  return 'voided';
+}
+
 /**
  * Aviso do "Atualizar" pelo resultado, nunca pelo pedido: lista nova com a hora dela; sem sinal (ou a leitura falhou), a
  * hora da lista que continua na tela. `lastSyncAt`: a hora da lista na tela depois da tentativa.

@@ -134,6 +134,12 @@ export const technicianTexts = {
     discardTitle: 'Descartar o rascunho?',
     discardDescription: 'As fotos e o texto deste rascunho saem do aparelho. Não dá para desfazer.',
     notAllowed: 'Esta O.S. não aceita envio novo agora.',
+    sendDraft: 'Enviar',
+    outcome: {
+      supplement: 'Esta O.S. já tem um envio aguardando aprovação: o seu chega como complemento dele.',
+      lateSupplement: 'Esta O.S. já foi aprovada: o envio chega como complemento tardio e o escritório é avisado.',
+      voided: 'Esta O.S. foi cancelada: o envio fica registrado, sem revisão.',
+    },
   },
 
   camera: {

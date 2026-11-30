@@ -34,7 +34,7 @@ export interface Draft {
   state: 'editing' | 'queued' | 'refused';
   /** Código do catálogo (errors.md do backend) quando `state` é `refused`. */
   refusal: string | null;
-  /** Gravado ao pôr na fila. */
+  /** Gravado ao criar o rascunho e ao pôr na fila. */
   order?: OrderSnapshot;
   createdAt: string;
   updatedAt: string;

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { t } from '@/lib/i18n';
 import { act } from '../act';
 import { draftKey, start as startOrder, type TechOrder, useDraft } from '../api';
+import { draftHasContent, executionOutcome } from '../derive';
 import { ActionBar } from '../parts';
 import { useOrderNavigation } from './navigation';
 
@@ -26,9 +27,18 @@ export function PrimaryAction({
     if ((await act(startOrder(order).then(() => true))) === true) void goExecution();
   }
 
-  // 04: iniciar e enviar de open/rejected; complemento em qualquer status menos cancelled.
+  // 04: iniciar e enviar de open/rejected; complemento em qualquer status menos cancelled. Nos outros status, o
+  // rascunho que já estava no aparelho ainda vai (derive.ts, executionOutcome).
+  const outcome = executionOutcome(order.status, { hasDraft: draftHasContent(draft), queuedSubmit });
   let primary: React.ReactNode = null;
-  if (order.status === 'cancelled') primary = null;
+  if (draft && outcome && outcome !== 'attempt')
+    primary = (
+      <Button className="h-12 text-base" onClick={() => void goExecution()}>
+        <Play className="size-5" />
+        {t('technician.detail.continueDraft', { count: draft.photos.length })}
+      </Button>
+    );
+  else if (order.status === 'cancelled') primary = null;
   else if (order.status === 'pending_approval' || order.status === 'approved') {
     if (supplementTarget)
       primary = (

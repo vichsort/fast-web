@@ -1,6 +1,8 @@
 import type { OrderDetail, PendingItem } from '@/lib/views';
 import type { Draft, DraftPhoto, QueueItem, QueueRefusal } from '@/offline/db';
 import {
+  draftHasContent,
+  executionOutcome,
   inTechnicianList,
   type LocalState,
   pendingItems,
@@ -508,5 +510,41 @@ describe('refreshNotice', () => {
       key: 'refreshOfflineNever',
       time: null,
     });
+  });
+});
+
+describe('executionOutcome', () => {
+  const none = { hasDraft: false, queuedSubmit: false };
+  const draft = { hasDraft: true, queuedSubmit: false };
+
+  it.each(['open', 'in_progress', 'rejected'] as const)('04 R2: %s takes a new attempt', (status) => {
+    expect(executionOutcome(status, none)).toBe('attempt');
+    expect(executionOutcome(status, draft)).toBe('attempt');
+  });
+
+  it('a submit already queued closes the execution in any status', () => {
+    expect(executionOutcome('in_progress', { hasDraft: false, queuedSubmit: true })).toBeNull();
+    expect(executionOutcome('pending_approval', { hasDraft: true, queuedSubmit: true })).toBeNull();
+  });
+
+  it('without a draft, the other statuses take no new attempt', () => {
+    expect(executionOutcome('pending_approval', none)).toBeNull();
+    expect(executionOutcome('approved', none)).toBeNull();
+    expect(executionOutcome('cancelled', none)).toBeNull();
+  });
+
+  it('04 R4, R11, R19: a draft already on the device can still be sent, and the server decides what it becomes', () => {
+    expect(executionOutcome('pending_approval', draft)).toBe('supplement');
+    expect(executionOutcome('approved', draft)).toBe('lateSupplement');
+    expect(executionOutcome('cancelled', draft)).toBe('voided');
+  });
+});
+
+describe('draftHasContent', () => {
+  it('a draft with only the start is not a draft to send; a photo or text is', () => {
+    expect(draftHasContent(null)).toBe(false);
+    expect(draftHasContent({ description: '  ', photos: [] })).toBe(false);
+    expect(draftHasContent({ description: '', photos: [{}] })).toBe(true);
+    expect(draftHasContent({ description: 'Troquei o cabo', photos: [] })).toBe(true);
   });
 });
