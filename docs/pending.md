@@ -26,7 +26,6 @@ Ponto de partida, da análise do banco: corrigir o endereço no cadastro do clie
 | --- | --- | --- |
 | Backup (07) | backend | GitHub Action diária: `pg_dump` criptografado com `age` e cópia incremental das fotos para o bucket de backup no R2 ([07](../../fast/docs/modules/07-backup.md)); restauração de teste executada, com o passo a passo em [operations.md](../../fast/docs/operations.md#backup) |
 | Testes no PC | — | [C1 e C2](e2e.md#no-pc), com o backend local |
-| Versões fixas | os dois | todas as dependências na versão exata (sem `^`/`~`), na mais recente da versão principal atual que passa nos testes; o CLI do Supabase entra como dependência do backend, na 3.x ([decisão](decisions.md#build-e-versão)) |
 
 ## 5. Publicar
 
