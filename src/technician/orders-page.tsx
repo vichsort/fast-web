@@ -116,7 +116,7 @@ export function OrdersPage() {
 
       {orders.isPending ? (
         <LoadingList count={4} />
-      ) : orders.isError ? (
+      ) : !orders.data ? (
         <ErrorState offline onRetry={() => void orders.refetch()} retrying={orders.isFetching} />
       ) : list.length === 0 ? (
         <EmptyState

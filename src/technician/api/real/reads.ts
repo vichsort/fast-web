@@ -138,13 +138,15 @@ export function useTechOrder(orderId: string): Read<TechOrder | null> {
     // Sem sinal e sem o detalhe em cache, mostra o que a lista trouxe (sem URLs de foto).
     placeholderData: () => list.data?.find((o) => o.id === orderId),
   });
+  // Leitura que falhou sem nada guardado do detalhe: também a da lista (o placeholder só vale enquanto espera).
+  const server = query.data === undefined && query.isError ? list.data?.find((o) => o.id === orderId) : query.data;
   const local = useLocal();
   const data = React.useMemo(() => {
-    if (query.data === undefined || !local) return undefined;
-    if (!query.data) return null;
-    const order = toTechOrder(query.data, local, Date.now());
+    if (server === undefined || !local) return undefined;
+    if (!server) return null;
+    const order = toTechOrder(server, local, Date.now());
     return { ...order, attempts: withLocalPhotos(order.attempts, seenPhotoUrl) };
-  }, [query.data, local]);
+  }, [server, local]);
   return { ...query, data, isPending: (query.isPending && !query.isPlaceholderData) || !local };
 }
 

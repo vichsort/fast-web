@@ -16,12 +16,11 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 
 ## 3. Casos de borda
 
-O P.O. leu o [edges.md](edges.md) e marcou dois bugs ([decisão](decisions.md#processo)).
+O P.O. leu o [edges.md](edges.md) e marcou dois bugs; falta um ([decisão](decisions.md#processo)).
 
 | Item | Repo | O que fazer |
 | --- | --- | --- |
-| Lista some com "conectado" sem dados | front | com falha de rede, Minhas O.S., o detalhe e a execução mostram o erro só quando não há leitura guardada; a cópia no aparelho mantém a última leitura boa ([edges.md](edges.md#bugs), 1ª linha) |
-| Rascunho preso no aparelho | front | o rascunho da execução de uma O.S. que não aceita mais envio novo (aguardando, aprovada, cancelada, ou o técnico saiu dela) pode ser enviado, e o servidor decide (04 R4, R19); recusado, cai em Pendências com "mandar ao escritório" ([edges.md](edges.md#bugs), 2ª linha) |
+| Rascunho preso no aparelho | front | o rascunho da execução de uma O.S. que não aceita mais envio novo (aguardando, aprovada, cancelada, ou o técnico saiu dela) pode ser enviado, e o servidor decide (04 R4, R19); recusado, cai em Pendências com "mandar ao escritório" ([edges.md](edges.md#bugs)) |
 
 ## 4. O que falta para entregar
 

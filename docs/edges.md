@@ -1,12 +1,11 @@
 # Casos de borda
 
-O P.O. lê isto antes de testar: o que vai parecer bug e é regra. Lido em 2026-11-30: os dois bugs abaixo viraram itens da etapa 3 do [pending.md](pending.md); as outras dúvidas foram aceitas como estão ([decisão](decisions.md#processo)) e estão em [É regra](#é-regra).
+O P.O. lê isto antes de testar: o que vai parecer bug e é regra. Lido em 2026-11-30: os dois bugs marcados viraram itens da etapa 3 do [pending.md](pending.md) (o que falta corrigir está em [Bugs](#bugs)); as outras dúvidas foram aceitas como estão ([decisão](decisions.md#processo)) e estão em [É regra](#é-regra).
 
 ## Bugs
 
 | Onde | Situação | O que acontece | Tipo e proposta | Código |
 | --- | --- | --- | --- | --- |
-| Técnico e offline | Celular "conectado" sem dados de verdade (sinal fraco, 4G sem saldo, Wi-Fi sem internet): abrir Minhas O.S., abrir uma O.S. ou tocar "Atualizar" | a lista guardada some e aparece "sem conexão" (o aviso ainda diz "Sem sinal: lista de HH:MM"); a cópia guardada no aparelho perde a lista, e abrir de novo sem sinal fica vazio. Com o modo avião não acontece (o app espera a rede) | provável bug: mostrar o erro só quando não há lista guardada, e guardar a última leitura boa mesmo depois de uma falha. S | `technician/orders-page.tsx:119`, `order-detail-page.tsx:34`, `execution-page.tsx:49`, `technician/api/real/persist.ts:36` |
 | Técnico e offline | Técnico tirou fotos na execução e ainda não tocou "Enviar"; nisso o parceiro envia, o escritório aprova ou cancela, ou o tira da O.S., e o celular relê com sinal | a O.S. passa a "Aguardando", "Aprovada" ou "Cancelada" (ou some), a execução diz "Esta O.S. não aceita envio novo agora", e o rascunho com as fotos fica inacessível: não aparece em Pendências nem tem "mandar ao escritório". Foto da câmera do app não está na galeria. O banco aceitaria (vira complemento ou fica registrada) | provável bug (04 R4 e R19: nenhuma prova fica presa no aparelho): deixar enviar o rascunho mesmo assim, ou listá-lo em Pendências com compartilhar e apagar. S–M | `technician/execution-page.tsx:55`, `order-detail/primary-action.tsx:31-40`, `technician/derive.ts:127` |
 
 ## É regra

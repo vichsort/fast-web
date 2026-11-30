@@ -46,7 +46,9 @@ export function ExecutionPage() {
   const query = useTechOrder(orderId);
   const pending = usePendingItems().data ?? [];
   if (query.isPending) return <LoadingDetail />;
-  if (query.isError) return <ErrorState offline onRetry={() => void query.refetch()} retrying={query.isFetching} />;
+  // Com falha de rede (conectado sem dados), a leitura guardada continua na tela; o erro, só sem ela.
+  if (query.data === undefined)
+    return <ErrorState offline onRetry={() => void query.refetch()} retrying={query.isFetching} />;
   const order = query.data;
   const queuedSubmit = pending.some(
     (i) => i.order_id === orderId && i.kind === 'submit' && ['sending', 'waiting', 'queued'].includes(i.state),
