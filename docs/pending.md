@@ -20,7 +20,7 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 | --- | --- | --- |
 | Backup | backend | o envio do dump ao R2 falhou na 1ª tentativa (`NotImplemented`) e passou na 2ª, em 2026-11-30: conferir a execução agendada de 2026-12-01 e o arquivo em `fast-backup/db/` |
 | Empresa e admin | backend | cadastrar a Fast e o platform admin direto no banco; o owner convida o time |
-| Conferências | os dois | com o owner: um convite (`invite_member`, a chave secreta na Edge Function) e o ip da auditoria (passo 6 do roteiro); depois, chaves legadas desligadas no painel (Settings > API Keys), login, `/link` e as Edge Functions de novo |
+| Conferências | os dois | com o owner: um convite (`invite_member`, a chave secreta na Edge Function) e o ip da auditoria (passo 6 do roteiro) |
 
 ## 6. Roteiro no celular
 
