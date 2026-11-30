@@ -16,9 +16,12 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 
 ## 3. Casos de borda
 
-Um agente lê o sistema (banco, Edge Functions, telas e fila) e entrega `docs/edges.md`, enxuto: o que pode parecer bug e é regra, e o que parece regra e pode ser bug. O que o P.O. marcar como bug vira item aqui e é corrigido antes do deploy.
+O P.O. leu o [edges.md](edges.md) e marcou dois bugs ([decisão](decisions.md#processo)).
 
-Ponto de partida, da análise do banco: corrigir o endereço no cadastro do cliente não chega às O.S. abertas (03 R3); o "iniciar" offline do parceiro que chega depois da rejeição leva a O.S. de retrabalho para em andamento (04 R2 cobre só início → envio).
+| Item | Repo | O que fazer |
+| --- | --- | --- |
+| Lista some com "conectado" sem dados | front | com falha de rede, Minhas O.S., o detalhe e a execução mostram o erro só quando não há leitura guardada; a cópia no aparelho mantém a última leitura boa ([edges.md](edges.md#bugs), 1ª linha) |
+| Rascunho preso no aparelho | front | o rascunho da execução de uma O.S. que não aceita mais envio novo (aguardando, aprovada, cancelada, ou o técnico saiu dela) pode ser enviado, e o servidor decide (04 R4, R19); recusado, cai em Pendências com "mandar ao escritório" ([edges.md](edges.md#bugs), 2ª linha) |
 
 ## 4. O que falta para entregar
 
