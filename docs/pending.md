@@ -18,7 +18,7 @@ Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que e
 
 | Passo | Repo | O que fazer |
 | --- | --- | --- |
-| Backup | backend | o envio do dump ao R2 falhou na 1ª tentativa (`NotImplemented`) e passou na 2ª, em 2026-11-30: conferir a execução agendada de 2026-12-01 e o arquivo em `fast-backup/db/` |
+| Backup | backend | o agendamento das 03:00 não rodou em 2026-12-01 e passou para as 03:23 (fora da hora cheia): conferir a execução agendada de 2026-12-02 e o arquivo em `fast-backup/db/` |
 
 ## 6. Roteiro no celular
 
