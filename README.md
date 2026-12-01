@@ -42,7 +42,7 @@ Versão semântica no `package.json`: começa em `0.0.0`, e a `1.0.0` é a prime
 
 1. O backend vai ao ar antes, se a versão nova depende dele ([operations.md](../fast/docs/operations.md#lançar)).
 2. Com a árvore limpa e o `npm run check` e o `npm run test:e2e` verdes: `npm version patch|minor|major -m "chore: release v%s"` (sobe o número, commita e cria a tag `vX.Y.Z`).
-3. `git push --follow-tags`: o Cloudflare Pages publica a `main`. Até a `1.0.0`, sem branch `release` nem prévia.
+3. `git push --follow-tags`: o Cloudflare Pages publica a `main`. Até o MVP, sem `homolog` nem prévia ([decisões](docs/decisions.md#build-e-versão)).
 4. Os aparelhos atualizam sozinhos na próxima abertura ou troca de tela ([screens.md](docs/screens.md#comum)).
 
 ## Stack

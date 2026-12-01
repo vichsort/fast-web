@@ -41,7 +41,7 @@ Decisão do P.O.: nada daqui é feito antes de o MVP fechar. Pedido novo entra n
 
 | Item | O que é |
 | --- | --- |
-| Branch `release` e prévia com Supabase de teste | começam na `1.0.0` |
+| Branches, homologação e Husky | `homolog`, segundo Supabase, bucket de fotos, prévia do Pages, deploy por branch e hooks do git nos dois repositórios ([decisões](decisions.md#build-e-versão)) |
 | E2E no CI | GitHub Actions com o stack local a cada push |
 | Android emulado | E2E do app fechado, Doze e instalação no emulador (~1 a 2 dias) |
 | Vitest browser instável | às vezes "iframe did not become ready within 60s" e passa ao rodar de novo |
