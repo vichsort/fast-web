@@ -8,24 +8,7 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 
 | # | Etapa | Termina quando |
 | --- | --- | --- |
-| 5 | [Publicar](#5-publicar) | o app e o backend no ar (versão `0.x`), conferidos |
-| 6 | [Roteiro no celular](#6-roteiro-no-celular) | roteiro verde num Android real, com o app publicado |
 | 7 | [Entrega](#7-entrega) | clientes carregados, versão `1.0.0` entregue à Fast: **MVP fechado** |
-
-## 5. Publicar
-
-Roteiro: [operations.md](../../fast/docs/operations.md#primeiro-deploy). O que ele ainda não diz:
-
-| Passo | Repo | O que fazer |
-| --- | --- | --- |
-| Backup | backend | o agendamento das 03:00 não rodou em 2026-12-01 e passou para as 03:23 (fora da hora cheia): conferir a execução agendada de 2026-12-02 e o arquivo em `fast-backup/db/` |
-
-## 6. Roteiro no celular
-
-| Item | Repo | O que fazer |
-| --- | --- | --- |
-| Celulares de teste | — | apagar os dados do site (o Dexie foi juntado numa versão só) |
-| Roteiro no celular real | — | [roteiro](e2e.md#roteiro-no-celular-real) no app publicado, num Android; falha vira item aqui |
 
 ## 7. Entrega
 
