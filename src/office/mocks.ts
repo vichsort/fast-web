@@ -38,7 +38,7 @@ import {
   MOCK_USER_IDS,
 } from '@/mocks';
 import { emails } from '@/mocks/data';
-import type { AddressInput, OrderEdit, OrderInput } from './api/types';
+import type { AddressInput, ClientInput, OrderEdit, OrderInput } from './api/types';
 import type { ZipLookup } from './api/viacep';
 import { addressText, memberIdentity, orderMatches, seenUntil } from './derive';
 
@@ -98,7 +98,14 @@ function view(s: Store, o: OrderDetail): OrderDetail {
   return {
     ...o,
     client: client
-      ? { ...o.client, name: client.name, phone: client.phone, notes: client.notes, deleted_at: client.deleted_at }
+      ? {
+          ...o.client,
+          name: client.name,
+          trade_name: client.trade_name,
+          phone: client.phone,
+          notes: client.notes,
+          deleted_at: client.deleted_at,
+        }
       : o.client,
     assignees: o.assignments.filter((a) => a.unassigned_at === null).map((a) => a.user),
     overdue: isOverdue(o, Date.now()),
@@ -119,7 +126,7 @@ function listItem(s: Store, o: OrderDetail): OfficeOrderListItem {
     service_type: v.service_type,
     due_at: v.due_at,
     client_id: v.client_id,
-    client: { id: v.client.id, name: v.client.name },
+    client: { id: v.client.id, name: v.client.name, trade_name: v.client.trade_name },
     assignees: v.assignees,
     overdue: v.overdue,
     late_supplements_unseen: v.late_supplements_unseen,
@@ -252,6 +259,7 @@ export async function officeClientNames(): Promise<ClientName[]> {
       .map((c) => ({
         id: c.id,
         name: c.name,
+        trade_name: c.trade_name,
         phone: c.phone,
         deleted_at: c.deleted_at,
         district: c.addresses.find((a) => a.is_primary && a.deleted_at === null)?.district ?? null,
@@ -582,13 +590,7 @@ function activeClient(s: Store, id: string) {
 }
 
 /** create_client (também o cadastro rápido do formulário da O.S.). */
-export async function createClient(input: {
-  id: string;
-  name: string;
-  phone: string | null;
-  notes: string | null;
-  address: AddressInput | null;
-}) {
+export async function createClient(input: ClientInput & { id: string; address: AddressInput | null }) {
   const s = await store();
   const existing = s.clients.find((c) => c.id === input.id);
   if (existing)
@@ -599,8 +601,10 @@ export async function createClient(input: {
     id: input.id,
     company_id: s.company.id,
     name: input.name.trim(),
+    trade_name: blankToNull(input.trade_name),
     phone: phoneDigitsOrNull(input.phone),
     notes: blankToNull(input.notes),
+    private: privateData(input),
     created_at: now(),
     deleted_at: null,
     deleted_by: null,
@@ -610,15 +614,22 @@ export async function createClient(input: {
   return wait({ client_id: input.id, address_id: address?.id ?? null });
 }
 
-/** Update direto de `clients` (nome, telefone, observações). */
-export async function updateClient(
-  id: string,
-  input: { name: string; phone: string | null; notes: string | null },
-): Promise<Client> {
+/** Documento só com os dígitos e email aparado e minúsculo, como o banco guarda (02, R10). */
+function privateData(input: Pick<ClientInput, 'document' | 'email'>) {
+  return {
+    document: blankToNull(input.document?.replace(/\D/g, '')),
+    email: blankToNull(input.email)?.toLowerCase() ?? null,
+  };
+}
+
+/** Updates diretos de `clients` e `client_private` (02, R9). */
+export async function updateClient(id: string, input: ClientInput): Promise<Client> {
   const s = await store();
   const c = activeClient(s, id);
   if (!input.name.trim()) fail('invalid_input');
   c.name = input.name.trim();
+  c.trade_name = blankToNull(input.trade_name);
+  c.private = privateData(input);
   c.phone = phoneDigitsOrNull(input.phone);
   c.notes = blankToNull(input.notes);
   return wait(c);

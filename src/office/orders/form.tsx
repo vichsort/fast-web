@@ -23,7 +23,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { ORDER_PRIORITIES, type OrderPriority, SERVICE_TYPES } from '@/lib/enums';
-import { calendarDay, formatOrderNumber, formatPhone } from '@/lib/format';
+import { calendarDay, clientLabel, formatOrderNumber, formatPhone } from '@/lib/format';
 import { requiredChoice, requiredText } from '@/lib/forms';
 import { errorMessage, t } from '@/lib/i18n';
 import { LONG_TEXT_MAX, SHORT_TEXT_MAX } from '@/lib/input';
@@ -234,7 +234,7 @@ function OrderForm({ order, initialClientId = null }: { order?: OrderDetail; ini
         <PageHeader
           size="lg"
           back={back}
-          eyebrow={order ? order.client.name : undefined}
+          eyebrow={order ? clientLabel(order.client) : undefined}
           title={
             order
               ? t('office.orderForm.editTitle', { number: formatOrderNumber(order.order_number) })
@@ -253,7 +253,7 @@ function OrderForm({ order, initialClientId = null }: { order?: OrderDetail; ini
                   {editing ? (
                     <div className="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2 text-sm">
                       <Lock aria-hidden className="size-4 text-muted-foreground" />
-                      <span className="font-medium">{order.client.name}</span>
+                      <span className="font-medium">{clientLabel(order.client)}</span>
                       <span className="text-muted-foreground">· {t('office.orderForm.clientLocked')}</span>
                     </div>
                   ) : (
@@ -272,7 +272,7 @@ function OrderForm({ order, initialClientId = null }: { order?: OrderDetail; ini
                             .filter((c) => c.deleted_at === null)
                             .map((c) => ({
                               value: c.id,
-                              label: c.name,
+                              label: clientLabel(c),
                               description: [c.phone && formatPhone(c.phone), c.district].filter(Boolean).join(' · '),
                               keywords: c.phone ? [c.phone] : undefined,
                             }))}

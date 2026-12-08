@@ -43,7 +43,7 @@ describe('toOrderListItem', () => {
       service_type: 'installation',
       due_at: null,
       client_id: 'cl1',
-      client: { id: 'cl1', name: 'Cliente' },
+      client: { id: 'cl1', name: 'Cliente', trade_name: null },
       assignments: [],
       late: [],
       ...over,
@@ -65,7 +65,7 @@ describe('toOrderListItem', () => {
       service_type: 'installation',
       due_at: null,
       client_id: 'cl1',
-      client: { id: 'cl1', name: 'Cliente' },
+      client: { id: 'cl1', name: 'Cliente', trade_name: null },
       assignees: [ana],
       overdue: false,
       late_supplements_unseen: 0,
@@ -105,8 +105,10 @@ function clientRow(over: Partial<ClientRow> = {}): ClientRow {
     id: 'cl1',
     company_id: 'c1',
     name: 'Maria Souza',
+    trade_name: null,
     phone: '41999998888',
     notes: null,
+    private: null,
     created_at: '2026-10-01T10:00:00Z',
     deleted_at: null,
     deleted_by: null,
@@ -152,6 +154,18 @@ describe('clientMatches', () => {
 
   it('finds by the phone digits even when the phone was saved with a mask', () => {
     expect(clientMatches(clientRow({ phone: '(41) 99999-8888' }), '4199999')).toBe(true);
+  });
+
+  it('finds by part of the trade name or by the CPF/CNPJ digits, typed with or without the mask', () => {
+    const c = clientRow({
+      name: 'Sol Comércio de Pães Ltda',
+      trade_name: 'Padaria Sol',
+      private: { document: '12345678000195', email: null },
+    });
+    expect(clientMatches(c, 'padaria')).toBe(true);
+    expect(clientMatches(c, '12.345.678/0001')).toBe(true);
+    expect(clientMatches(c, '000195')).toBe(true);
+    expect(clientMatches(c, 'lua')).toBe(false);
   });
 });
 

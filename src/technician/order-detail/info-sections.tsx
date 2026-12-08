@@ -3,7 +3,7 @@
 import { ClipboardList, MapPin, UserRound } from 'lucide-react';
 import { AddressBlock, ContactActions } from '@/components/address-block';
 import { DetailItem, DetailList, Section } from '@/components/section';
-import { formatOrderNumber } from '@/lib/format';
+import { clientLabel, clientShortName, formatOrderNumber } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { type TechOrder, useTechSession } from '../api';
 import { MapPreview } from '../parts';
@@ -38,13 +38,13 @@ export function AddressSection({ order }: { order: TechOrder }) {
 export function ClientSection({ order }: { order: TechOrder }) {
   const company = useTechSession().data?.company.name;
   const whatsapp = t('ui.contact.whatsappMessage', {
-    name: order.client.name,
+    name: clientShortName(order.client),
     company: company ?? '',
     number: formatOrderNumber(order.order_number),
   });
   return (
     <Section title={t('technician.detail.client')} icon={UserRound} density="touch">
-      <p className="text-base font-semibold">{order.client.name}</p>
+      <p className="text-base font-semibold">{clientLabel(order.client)}</p>
       {order.client.notes && (
         <DetailList columns={1}>
           <DetailItem label={t('technician.detail.clientNotes')}>

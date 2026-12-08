@@ -9,7 +9,7 @@ import { EmptyState, ErrorState, LoadingList } from '@/components/states';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AvatarStack } from '@/components/user';
-import { formatOrderNumber, formatRelative } from '@/lib/format';
+import { clientLabel, formatOrderNumber, formatRelative } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import type { LateSupplementItem, OrderDetail } from '@/lib/views';
 import { acknowledgeSupplements, seenUntil } from '../api';
@@ -127,7 +127,7 @@ function QueueCard({ order: o }: { order: OrderDetail }) {
           </span>
         </div>
         <span className="font-medium leading-snug">{o.title}</span>
-        <span className="text-sm text-muted-foreground">{o.client.name}</span>
+        <span className="text-sm text-muted-foreground">{clientLabel(o.client)}</span>
         {alerts.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {alerts.map((code) => (
@@ -183,7 +183,7 @@ function LateList({ items }: { items: LateSupplementItem[] }) {
                   })}
                 </Link>
                 <span className="text-sm text-muted-foreground">
-                  {order.client.name} · {t(`ui.status.${order.status}`)}
+                  {clientLabel(order.client)} · {t(`ui.status.${order.status}`)}
                 </span>
               </div>
               <ConfirmDialog

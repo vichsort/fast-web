@@ -7,7 +7,10 @@ describe('technician order select', () => {
     expect(TECHNICIAN_ORDER_SELECT).not.toContain('*');
   });
 
-  it('keeps the client notes, which are for the field', () => {
-    expect(TECHNICIAN_ORDER_SELECT).toMatch(/client:clients!service_orders_client_id_fkey\(id, name, phone, notes\)/);
+  it('keeps the client trade name and notes, which are for the field, and nothing of client_private', () => {
+    expect(TECHNICIAN_ORDER_SELECT).toMatch(
+      /client:clients!service_orders_client_id_fkey\(id, name, trade_name, phone, notes\)/,
+    );
+    expect(TECHNICIAN_ORDER_SELECT).not.toMatch(/client_private|document|email/);
   });
 });

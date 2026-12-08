@@ -9,7 +9,7 @@ import { PageHeader } from '@/components/page-header';
 import { EmptyState, ErrorState } from '@/components/states';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { formatNumber, formatPhone, shortAddress } from '@/lib/format';
+import { clientLabel, formatNumber, formatPhone, shortAddress } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import type { ClientListItem } from '@/lib/views';
 import { addressText } from '../api';
@@ -23,11 +23,11 @@ const columns: DataTableColumn<ClientListItem>[] = [
     id: 'name',
     header: t('office.clients.columns.name'),
     label: t('office.clients.columns.name'),
-    sortValue: (c) => c.name,
+    sortValue: (c) => clientLabel(c),
     cell: (c) => (
       <div className="flex min-w-44 flex-col gap-0.5">
         <span className="flex flex-wrap items-center gap-1.5 font-medium">
-          {c.name}
+          {clientLabel(c)}
           {c.deleted_at && <ToneBadge tone="muted" size="sm" label={t('ui.badge.deleted')} />}
         </span>
         {c.notes && <span className="line-clamp-1 text-xs text-muted-foreground">{c.notes}</span>}
@@ -131,7 +131,7 @@ export function ClientsPage() {
           rows={clients.data ?? []}
           columns={columns}
           getRowId={(c) => c.id}
-          rowLabel={(c) => c.name}
+          rowLabel={(c) => clientLabel(c)}
           loading={clients.isPending}
           pageSize={15}
           defaultSort={{ id: 'name', desc: false }}

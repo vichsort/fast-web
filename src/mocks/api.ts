@@ -29,6 +29,7 @@ import {
   addresses,
   assignments,
   auditLogs,
+  clientPrivate,
   clients,
   company,
   executions,
@@ -83,6 +84,7 @@ function toListItem(o: ServiceOrder): OrderListItem {
     client: {
       id: o.client_id,
       name: client?.name ?? '—',
+      trade_name: client?.trade_name ?? null,
       phone: client?.phone ?? null,
       deleted_at: client?.deleted_at ?? null,
     },
@@ -285,6 +287,7 @@ function clientListItem(c: (typeof allClients)[number]): ClientListItem {
   const own = allAddresses.filter((a) => a.client_id === c.id && a.deleted_at === null);
   return {
     ...c,
+    private: clientPrivate[c.id] ?? null,
     primary_address: own.find((a) => a.is_primary) ?? null,
     address_count: own.length,
     open_orders: orders.filter((o) => o.client_id === c.id && ACTIVE_ORDER_STATUSES.includes(o.status)).length,
@@ -295,7 +298,7 @@ export function listClients(filters: { search?: string; includeDeleted?: boolean
   const q = filters.search?.trim().toLowerCase() ?? '';
   const list = allClients
     .filter((c) => filters.includeDeleted || c.deleted_at === null)
-    .filter((c) => !q || `${c.name} ${c.phone ?? ''}`.toLowerCase().includes(q))
+    .filter((c) => !q || `${c.name} ${c.trade_name ?? ''} ${c.phone ?? ''}`.toLowerCase().includes(q))
     .map(clientListItem)
     .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   return delay(list);
@@ -306,6 +309,7 @@ export function getClient(id: string): Promise<ClientDetail | null> {
   if (!c) return delay(null);
   return delay({
     ...c,
+    private: clientPrivate[c.id] ?? null,
     addresses: allAddresses.filter((a) => a.client_id === c.id),
     orders: orders
       .filter((o) => o.client_id === c.id)

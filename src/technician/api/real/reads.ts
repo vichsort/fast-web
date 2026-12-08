@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import * as React from 'react';
 import { invokeFunction } from '@/lib/edge-functions';
 import { ApiError, classifyRpcError } from '@/lib/errors';
+import { clientLabel } from '@/lib/format';
 import { type OrderRow, toOrderDetail } from '@/lib/order-detail';
 import { photoUrls } from '@/lib/orders-query';
 import { supabase } from '@/lib/supabase';
@@ -164,7 +165,12 @@ export function usePendingItems(): Read<PendingItem[]> {
     const refs = new Map(
       (orders ?? []).map((o) => [
         o.id,
-        { order_number: o.order_number, title: o.title, client_name: o.client.name, cancel_reason: o.cancel_reason },
+        {
+          order_number: o.order_number,
+          title: o.title,
+          client_name: clientLabel(o.client),
+          cancel_reason: o.cancel_reason,
+        },
       ]),
     );
     return pendingItems(local, refs, { now: Date.now(), sending: runner.running });

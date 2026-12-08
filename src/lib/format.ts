@@ -118,6 +118,27 @@ export function formatZipCode(zip: string | null | undefined): string {
   return d.length === 8 ? `${d.slice(0, 5)}-${d.slice(5)}` : zip;
 }
 
+/** CPF "123.456.789-09" ou CNPJ "12.345.678/0001-95". Fora do formato, volta como veio. */
+export function formatDocument(document: string | null | undefined): string {
+  if (!document) return '';
+  const d = document.replace(/\D/g, '');
+  if (d.length === 11) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+  if (d.length === 14) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
+  return document;
+}
+
+/** Nome do cliente nas telas: "Fantasia (Razão)"; sem fantasia, ou com o mesmo nome, só o nome (02, R9). */
+export function clientLabel(c: { name: string; trade_name?: string | null }): string {
+  const trade = c.trade_name?.trim();
+  if (!trade || trade.toLowerCase() === c.name.trim().toLowerCase()) return c.name;
+  return `${trade} (${c.name})`;
+}
+
+/** Nome curto do cliente, para a saudação das mensagens: o fantasia, ou o nome sem ele. */
+export function clientShortName(c: { name: string; trade_name?: string | null }): string {
+  return c.trade_name?.trim() || c.name;
+}
+
 /** Link do WhatsApp (wa.me) com DDI 55 e mensagem opcional. */
 export function whatsappUrl(phone: string, message?: string): string {
   const url = `https://wa.me/55${nationalDigits(phone)}`;

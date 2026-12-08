@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { AddressBlock, ContactActions } from '@/components/address-block';
 import { ToneBadge } from '@/components/badges';
 import { Section } from '@/components/section';
-import { formatOrderNumber } from '@/lib/format';
+import { clientLabel, clientShortName, formatOrderNumber } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import type { OrderDetail } from '@/lib/views';
 import { useOffice } from '../../session';
@@ -17,14 +17,14 @@ export function ClientSection({ order: o }: { order: OrderDetail }) {
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <Link to="/office/clients/$clientId" params={{ clientId: o.client_id }} className={textLink}>
-            {o.client.name}
+            {clientLabel(o.client)}
           </Link>
           {o.client.deleted_at && <ToneBadge tone="muted" size="sm" label={t('office.orderDetail.clientDeleted')} />}
         </div>
         <ContactActions
           phone={o.client.phone}
           showNumber
-          message={t('ui.contact.whatsappMessage', { name: o.client.name, company: company.name, number })}
+          message={t('ui.contact.whatsappMessage', { name: clientShortName(o.client), company: company.name, number })}
         />
         {o.address ? (
           <AddressBlock address={o.address} />

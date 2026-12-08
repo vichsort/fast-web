@@ -6,7 +6,7 @@ import { Notice } from '@/components/notice';
 import { PageHeader } from '@/components/page-header';
 import { EmptyState, ErrorState, LoadingDetail } from '@/components/states';
 import { Button } from '@/components/ui/button';
-import { formatOrderNumber, formatRelative } from '@/lib/format';
+import { clientLabel, formatOrderNumber, formatRelative } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { act, useOffline } from './act';
 import { type Draft, draftKey, notify, submit, type TechOrder, useDraft, useTechOrder, useTimeZone } from './api';
@@ -66,7 +66,7 @@ function Supplement({ order, target }: { order: TechOrder; target: AttemptData }
     <div className="flex flex-col gap-4">
       <PageHeader
         back={<Link to="/technician/orders/$orderId" params={{ orderId: order.id }} />}
-        eyebrow={`${formatOrderNumber(order.order_number)} · ${order.client.name}`}
+        eyebrow={`${formatOrderNumber(order.order_number)} · ${clientLabel(order.client)}`}
         title={t('technician.supplement.title')}
         description={order.title}
       />

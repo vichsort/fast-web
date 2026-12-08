@@ -9,6 +9,12 @@ export type Company = Tables<'companies'>;
 export type Profile = Tables<'profiles'>;
 export type CompanyMember = Tables<'company_members'>;
 export type Client = Tables<'clients'>;
+/** Documento e email do cliente (`client_private`, 02 R9): só owner e manager leem. */
+export type ClientPrivate = Pick<Tables<'client_private'>, 'document' | 'email'>;
+/** Cliente com o documento e o email, como o escritório lê. */
+export interface ClientWithPrivate extends Client {
+  private: ClientPrivate | null;
+}
 export type ClientAddress = Omit<Tables<'client_addresses'>, 'format_address'>;
 export type ServiceOrder = Omit<Tables<'service_orders'>, 'ensure_order_editable'>;
 export type Assignment = Tables<'service_order_assignees'>;
@@ -25,7 +31,7 @@ export interface PersonRef {
 
 /** Linha das listas de O.S. (celular e escritório). */
 export interface OrderListItem extends ServiceOrder {
-  client: Pick<Client, 'id' | 'name' | 'phone' | 'deleted_at'>;
+  client: Pick<Client, 'id' | 'name' | 'trade_name' | 'phone' | 'deleted_at'>;
   /** Técnicos com atribuição ativa. Vazio = "sem técnico". */
   assignees: PersonRef[];
   /** 03, R6: prazo vencido em open, in_progress ou rejected. */
@@ -40,7 +46,7 @@ export interface OfficeOrderListItem
     ServiceOrder,
     'id' | 'order_number' | 'title' | 'status' | 'priority' | 'service_type' | 'due_at' | 'client_id'
   > {
-  client: Pick<Client, 'id' | 'name'>;
+  client: Pick<Client, 'id' | 'name' | 'trade_name'>;
   /** Técnicos com atribuição ativa. Vazio = "sem técnico". */
   assignees: PersonRef[];
   /** 03, R6: prazo vencido em open, in_progress ou rejected. */
@@ -108,7 +114,7 @@ export interface LateSupplementItem {
   supplement: ExecutionView;
 }
 
-export interface ClientListItem extends Client {
+export interface ClientListItem extends ClientWithPrivate {
   primary_address: ClientAddress | null;
   address_count: number;
   /** O.S. que não estão approved nem cancelled (02, R7). */
@@ -116,12 +122,12 @@ export interface ClientListItem extends Client {
 }
 
 /** Cliente só para escolher (filtro da lista de O.S., formulário de O.S.): id, nome, telefone e exclusão. */
-export interface ClientName extends Pick<Client, 'id' | 'name' | 'phone' | 'deleted_at'> {
+export interface ClientName extends Pick<Client, 'id' | 'name' | 'trade_name' | 'phone' | 'deleted_at'> {
   /** Bairro do endereço principal ativo. */
   district: string | null;
 }
 
-export interface ClientDetail extends Client {
+export interface ClientDetail extends ClientWithPrivate {
   addresses: ClientAddress[];
   orders: OfficeOrderListItem[];
 }

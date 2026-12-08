@@ -1,6 +1,7 @@
 // Ações do técnico: gravam no aparelho primeiro (Dexie) e acordam a fila; nada espera o servidor (offline.md).
 import { toast } from 'sonner';
 import { classifyRpcError } from '@/lib/errors';
+import { clientLabel } from '@/lib/format';
 import { blankToNull } from '@/lib/input';
 import { supabase } from '@/lib/supabase';
 import type { OrderDetail } from '@/lib/views';
@@ -72,7 +73,7 @@ async function deleteDraft(id: string) {
 const snapshot = (order: Pick<OrderDetail, 'order_number' | 'title' | 'client'>): OrderSnapshot => ({
   number: order.order_number,
   title: order.title,
-  clientName: order.client?.name ?? null,
+  clientName: order.client ? clientLabel(order.client) : null,
 });
 
 /** O retrato pelo que as leituras já trouxeram (a O.S. aberta ou a lista). */

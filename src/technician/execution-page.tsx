@@ -17,7 +17,7 @@ import { PageHeader } from '@/components/page-header';
 import { PhotoGrid } from '@/components/photos';
 import { EmptyState, ErrorState, LoadingDetail } from '@/components/states';
 import { Button } from '@/components/ui/button';
-import { formatList, formatOrderNumber, formatTime } from '@/lib/format';
+import { clientLabel, formatList, formatOrderNumber, formatTime } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { executionAlerts, type PhotoAlert } from '@/photos/alerts';
 import { act, useOffline } from './act';
@@ -108,7 +108,7 @@ function Execution({ order, outcome }: { order: TechOrder; outcome: ExecutionOut
     <div className="flex flex-col gap-4">
       <PageHeader
         back={<Link to="/technician/orders/$orderId" params={{ orderId: order.id }} />}
-        eyebrow={`${formatOrderNumber(order.order_number)} · ${order.client.name}`}
+        eyebrow={`${formatOrderNumber(order.order_number)} · ${clientLabel(order.client)}`}
         title={t('technician.execution.title')}
         description={order.title}
       />

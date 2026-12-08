@@ -38,7 +38,7 @@ Linhas tipadas por `database.types.ts` em `data.ts` (datas relativas ao carregam
 | --- | --- |
 | Empresa | Fast Monitoramento, `America/Sao_Paulo` |
 | Membros | dono (Ricardo), gestora (Juliana), 4 técnicos (Marcos, Diego, Paulo, Lucas), 1 removido com motivo (André) e 1 convite pendente (Rafael, só com o nome e o email do convite) |
-| Clientes | 10, com 0 a 3 endereços (principal, sem endereço do cadastro rápido, endereço excluído) e 1 cliente excluído com O.S. antiga |
+| Clientes | 10, com 0 a 3 endereços (principal, sem endereço do cadastro rápido, endereço excluído), 2 com fantasia, 3 com CPF/CNPJ e 1 cliente excluído com O.S. antiga |
 | O.S. | 15 (#0031–#0045): todos os status, prioridades e tipos; sem técnico, atrasadas (aberta, em execução, rejeitada), sem prazo, vencendo hoje, cancelada com tentativa anulada, uma com técnico tirado por remoção do membro |
 | Execuções | pendente com complemento convertido e complemento com foto da galeria sem EXIF; rejeitada com motivo e nova tentativa enviada antes da rejeição (com foto da galeria anterior ao início); entregue com atraso; aprovada com comentário; complemento tardio visto e não visto |
 | Histórico | eventos gerados de forma coerente com os dados (criação, atribuição, edição, troca de endereço, materiais, início, envios, revisões, ciência, cancelamento) |

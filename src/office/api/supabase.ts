@@ -31,7 +31,7 @@ import {
   toOrderListItem,
 } from '../derive';
 import { readAll } from './read-all';
-import type { AddressInput, OfficeApi, OrderEdit, OrderInput } from './types';
+import type { AddressInput, ClientInput, OfficeApi, OrderEdit, OrderInput } from './types';
 import { updateOrderArgs } from './update-order';
 import { createZipLookup } from './viacep';
 
@@ -97,7 +97,7 @@ async function update<R extends Response>(query: PromiseLike<R>): Promise<Data<R
 
 /** A lista de O.S. pede só o que a linha mostra; detalhe, revisão e dashboard usam ORDER_SELECT. */
 const ORDER_LIST_SELECT = `id, order_number, title, status, priority, service_type, due_at, client_id,
-  client:clients!service_orders_client_id_fkey(id, name),
+  client:clients!service_orders_client_id_fkey(id, name, trade_name),
   assignments:service_order_assignees(unassigned_at, user:profiles!service_order_assignees_user_id_fkey(${PERSON})),
   late:service_order_executions(id)`;
 
@@ -263,7 +263,7 @@ async function officeLateSupplements(): Promise<LateSupplementItem[]> {
 const ADDRESS_COLUMNS =
   'id, company_id, client_id, label, street, number, complement, district, city, state, zip_code, reference, is_primary, created_at, deleted_at, deleted_by, delete_reason';
 
-const CLIENT_SELECT = `*, addresses:client_addresses(${ADDRESS_COLUMNS}), orders:service_orders(status)`;
+const CLIENT_SELECT = `*, private:client_private(document, email), addresses:client_addresses(${ADDRESS_COLUMNS}), orders:service_orders(status)`;
 
 async function clientRows(filter: (q: ReturnType<typeof clientQuery>) => ReturnType<typeof clientQuery>) {
   return (await rows(filter(clientQuery()))) as unknown as ClientRow[];
@@ -293,7 +293,7 @@ async function officeClientNames(): Promise<ClientName[]> {
     rows(
       supabase
         .from('clients')
-        .select('id, name, phone, deleted_at, primary:client_addresses(district)')
+        .select('id, name, trade_name, phone, deleted_at, primary:client_addresses(district)')
         .eq('company_id', current().companyId)
         .eq('primary.is_primary', true)
         .is('primary.deleted_at', null)
@@ -328,13 +328,7 @@ const addressPayload = (a: AddressInput) => ({
   reference: blankToNull(a.reference),
 });
 
-async function createClient(input: {
-  id: string;
-  name: string;
-  phone: string | null;
-  notes: string | null;
-  address: AddressInput | null;
-}) {
+async function createClient(input: ClientInput & { id: string; address: AddressInput | null }) {
   const created = await rpc('create_client', {
     p_id: input.id,
     p_company_id: current().companyId,
@@ -342,15 +336,35 @@ async function createClient(input: {
     p_phone: phoneDigitsOrNull(input.phone) ?? undefined,
     p_notes: blankToNull(input.notes) ?? undefined,
     p_address: input.address ? addressPayload(input.address) : undefined,
+    p_trade_name: blankToNull(input.trade_name) ?? undefined,
+    p_document: blankToNull(input.document) ?? undefined,
+    p_email: blankToNull(input.email) ?? undefined,
   });
   return created as unknown as { client_id: string; address_id: string | null };
 }
 
-async function updateClient(id: string, input: { name: string; phone: string | null; notes: string | null }) {
+/**
+ * Dois updates diretos: documento e email em `client_private`, depois o resto em `clients` (02, R9). O privado vai
+ * primeiro porque é ele que o banco pode recusar pelo formato (R10); recusado, nada muda.
+ */
+async function updateClient(id: string, input: ClientInput) {
+  await update(
+    supabase
+      .from('client_private')
+      .update({ document: blankToNull(input.document), email: blankToNull(input.email) })
+      .eq('client_id', id)
+      .select('client_id')
+      .maybeSingle(),
+  );
   return update(
     supabase
       .from('clients')
-      .update({ name: input.name.trim(), phone: phoneDigitsOrNull(input.phone), notes: blankToNull(input.notes) })
+      .update({
+        name: input.name.trim(),
+        trade_name: blankToNull(input.trade_name),
+        phone: phoneDigitsOrNull(input.phone),
+        notes: blankToNull(input.notes),
+      })
       .eq('id', id)
       .select('*')
       .maybeSingle(),

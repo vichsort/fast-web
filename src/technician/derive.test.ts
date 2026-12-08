@@ -44,6 +44,7 @@ function order(over: Partial<OrderDetail> = {}): OrderDetail {
       id: 'cl1',
       company_id: 'c1',
       name: 'Cliente',
+      trade_name: null,
       phone: null,
       notes: null,
       created_at: at,

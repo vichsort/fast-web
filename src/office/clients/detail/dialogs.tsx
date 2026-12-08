@@ -1,6 +1,7 @@
 // Diálogos de exclusão do detalhe do cliente, com motivo (02). Editar o cliente e o endereço ficam nos formulários.
 import { AddressBlock } from '@/components/address-block';
 import { ReasonDialog } from '@/components/dialogs';
+import { clientLabel } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import type { ClientAddress } from '@/lib/views';
 import { deleteAddress, deleteClient } from '../../api';
@@ -33,7 +34,7 @@ export function DeleteClientDialog({
     <ReasonDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={t('office.clientDetail.deleteTitle', { name: c.name })}
+      title={t('office.clientDetail.deleteTitle', { name: clientLabel(c) })}
       description={t('office.clientDetail.deleteDescription')}
       confirmLabel={t('office.clientDetail.delete')}
       onConfirm={confirmDelete}

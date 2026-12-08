@@ -3,7 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { CalendarClock, MapPin } from 'lucide-react';
 import type * as React from 'react';
 import type { OrderPriority, OrderStatus, ServiceType } from '@/lib/enums';
-import { formatDue, formatOrderNumber, shortAddress } from '@/lib/format';
+import { clientLabel, formatDue, formatOrderNumber, shortAddress } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import {
@@ -117,7 +117,7 @@ export function OrderCard({
       <h3 className="font-heading text-base leading-snug font-semibold text-balance line-clamp-2">{titleLink}</h3>
 
       <div className="flex flex-col gap-1 text-sm text-muted-foreground">
-        <span className="truncate font-medium text-foreground/85">{order.client.name}</span>
+        <span className="truncate font-medium text-foreground/85">{clientLabel(order.client)}</span>
         {address && density !== 'compact' && (
           <span className="flex min-w-0 items-center gap-1.5">
             <MapPin aria-hidden className="size-3.5 shrink-0" />

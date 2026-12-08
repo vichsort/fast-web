@@ -5,7 +5,7 @@ import { PERSON } from '@/lib/orders-query';
 
 export const TECHNICIAN_ORDER_SELECT = `id, order_number, title, status, priority, service_type, due_at, address,
   instructions, materials_notes, cancel_reason, updated_at,
-  client:clients!service_orders_client_id_fkey(id, name, phone, notes),
+  client:clients!service_orders_client_id_fkey(id, name, trade_name, phone, notes),
   assignments:service_order_assignees(user_id, unassigned_at, user:profiles!service_order_assignees_user_id_fkey(${PERSON})),
   executions:service_order_executions(id, supplements_execution_id, participants, description, client_started_at,
     client_submitted_at, received_at, converted_to_supplement, is_late, acknowledged_at, review_status, review_comment,

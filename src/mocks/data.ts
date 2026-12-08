@@ -8,6 +8,7 @@ import type {
   AuditLog,
   Client,
   ClientAddress,
+  ClientPrivate,
   Company,
   CompanyMember,
   Execution,
@@ -155,7 +156,17 @@ type ClientKey =
   | 'contabil'
   | 'academia';
 
-const clientSeed: Record<ClientKey, { n: number; name: string; phone: string | null; notes: string | null }> = {
+interface ClientSeed {
+  n: number;
+  name: string;
+  trade_name?: string;
+  phone: string | null;
+  notes: string | null;
+  document?: string;
+  email?: string;
+}
+
+const clientSeed: Record<ClientKey, ClientSeed> = {
   padaria: { n: 1, name: 'Padaria Pão Dourado', phone: '1132104455', notes: 'Falar com o Sr. Antônio. Abre às 6h.' },
   condominio: {
     n: 2,
@@ -164,12 +175,27 @@ const clientSeed: Record<ClientKey, { n: number; name: string; phone: string | n
     notes: 'Síndica: Dona Célia. Portaria 24h, avisar antes.',
   },
   maria: { n: 3, name: 'Maria Aparecida Santos', phone: '11991234567', notes: null },
-  autopecas: { n: 4, name: 'Auto Peças Rodovia', phone: '1144556677', notes: null },
+  autopecas: {
+    n: 4,
+    name: 'Rodovia Comércio de Autopeças Ltda',
+    trade_name: 'Auto Peças Rodovia',
+    phone: '1144556677',
+    notes: null,
+    document: '45678912000134',
+    email: 'compras@autopecasrodovia.com.br',
+  },
   clinica: { n: 5, name: 'Clínica Sorriso Odontologia', phone: '1125557788', notes: 'Atendimento até 19h.' },
   escola: { n: 6, name: 'Escola Infantil Pequeno Saber', phone: '1136669900', notes: 'Serviço só depois das 17h.' },
-  joao: { n: 7, name: 'João Carlos Mendes', phone: '11998887766', notes: null },
+  joao: { n: 7, name: 'João Carlos Mendes', phone: '11998887766', notes: null, document: '52998224725' },
   mercado: { n: 8, name: 'Mercado Bom Preço', phone: '1140028922', notes: 'Entrada de serviço pela Rua B.' },
-  contabil: { n: 9, name: 'Escritório Contábil Exato', phone: '1131313131', notes: null },
+  contabil: {
+    n: 9,
+    name: 'Exato Serviços Contábeis Ltda',
+    trade_name: 'Escritório Contábil Exato',
+    phone: '1131313131',
+    notes: null,
+    document: '23456789000155',
+  },
   academia: { n: 10, name: 'Academia Corpo em Forma', phone: '1155443322', notes: null },
 };
 
@@ -180,6 +206,7 @@ export const clients: Record<ClientKey, Client> = Object.fromEntries(
       id: uid('c1', c.n),
       company_id: company.id,
       name: c.name,
+      trade_name: c.trade_name ?? null,
       phone: c.phone,
       notes: c.notes,
       created_at: daysAgo(300 - c.n * 15),
@@ -189,6 +216,14 @@ export const clients: Record<ClientKey, Client> = Object.fromEntries(
     },
   ]),
 ) as Record<ClientKey, Client>;
+
+/** Documento e email (`client_private`, 02 R9): só o escritório lê. */
+export const clientPrivate: Record<string, ClientPrivate> = Object.fromEntries(
+  Object.entries(clientSeed).map(([key, c]) => [
+    clients[key as ClientKey].id,
+    { document: c.document ?? null, email: c.email ?? null },
+  ]),
+);
 
 type AddressKey =
   | 'padariaLoja'

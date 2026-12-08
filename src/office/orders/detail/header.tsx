@@ -17,7 +17,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { formatOrderNumber, formatRelative } from '@/lib/format';
+import { clientLabel, formatOrderNumber, formatRelative } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import type { OrderDetail } from '@/lib/views';
 import { useOffice } from '../../session';
@@ -31,7 +31,7 @@ function shareUrl(o: OrderDetail): string {
   const text = t('office.orderDetail.whatsappMessage', {
     number: formatOrderNumber(o.order_number),
     title: o.title,
-    client: o.client.name,
+    client: clientLabel(o.client),
     link,
   });
   return `https://wa.me/?text=${encodeURIComponent(text)}`;

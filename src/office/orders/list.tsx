@@ -7,7 +7,7 @@ import { PeriodPicker } from '@/components/period-picker';
 import { EmptyState, ErrorState } from '@/components/states';
 import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
-import { formatNumber } from '@/lib/format';
+import { clientLabel, formatNumber } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import type { OfficeOrderListItem, OrderFilters } from '@/lib/views';
 import { useClientNames, useOrders, useTechnicians } from '../queries';
@@ -102,7 +102,7 @@ export function OrdersPage() {
             <FilterSelect
               label={t('office.orders.client')}
               value={search.client ?? null}
-              options={(clients.data ?? []).map((c) => ({ value: c.id, label: c.name }))}
+              options={(clients.data ?? []).map((c) => ({ value: c.id, label: clientLabel(c) }))}
               onValueChange={(client) => set({ client: client ?? undefined })}
             />
             <PeriodPicker

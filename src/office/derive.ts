@@ -8,9 +8,9 @@ import { phoneDigits } from '@/lib/input';
 import { isOverdue } from '@/lib/order-detail';
 import type {
   Assignment,
-  Client,
   ClientAddress,
   ClientListItem,
+  ClientWithPrivate,
   ExecutionView,
   MemberView,
   OfficeOrderListItem,
@@ -30,7 +30,7 @@ export interface OrderListRow extends Omit<OfficeOrderListItem, 'assignees' | 'o
 }
 
 /** Linha de `clients` com os endereços e o status das O.S. (CLIENT_SELECT em api/supabase.ts). */
-export interface ClientRow extends Client {
+export interface ClientRow extends ClientWithPrivate {
   addresses: ClientAddress[];
   orders: Pick<ServiceOrder, 'status'>[];
 }
@@ -51,7 +51,7 @@ export function orderMatches(o: OfficeOrderListItem, f: OrderFilters, timeZone: 
   if (f.search) {
     const q = f.search.trim().toLowerCase().replace(/^#/, '');
     const hay =
-      `${o.order_number} ${String(o.order_number).padStart(4, '0')} ${o.title} ${o.client.name}`.toLowerCase();
+      `${o.order_number} ${String(o.order_number).padStart(4, '0')} ${o.title} ${o.client.name} ${o.client.trade_name ?? ''}`.toLowerCase();
     if (q && !hay.includes(q)) return false;
   }
   if (f.status?.length && !f.status.includes(o.status)) return false;
@@ -99,12 +99,17 @@ export function toClientListItem(row: ClientRow): ClientListItem {
   };
 }
 
-/** Busca de clientes: parte do nome (sem caixa) ou dígitos do telefone. */
-export function clientMatches(c: Pick<Client, 'name' | 'phone'>, search: string): boolean {
+/** Busca de clientes: parte do nome ou do fantasia (sem caixa), ou dígitos do telefone ou do CPF/CNPJ. */
+export function clientMatches(
+  c: Pick<ClientWithPrivate, 'name' | 'trade_name' | 'phone' | 'private'>,
+  search: string,
+): boolean {
   const q = search.trim().toLowerCase();
   if (!q) return true;
+  if (`${c.name} ${c.trade_name ?? ''}`.toLowerCase().includes(q)) return true;
   const digits = q.replace(/\D/g, '');
-  return c.name.toLowerCase().includes(q) || (digits.length > 0 && phoneDigits(c.phone ?? '').includes(digits));
+  if (!digits) return false;
+  return phoneDigits(c.phone ?? '').includes(digits) || (c.private?.document ?? '').includes(digits);
 }
 
 /** Falha de um update direto: CHECK, UNIQUE e NOT NULL são dado fora da regra (errors.md, `invalid_input`). */

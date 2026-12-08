@@ -45,6 +45,16 @@ export interface OrderEdit extends Omit<OrderInput, 'client_id' | 'materials_not
   assignee_ids?: string[];
 }
 
+/** Dados do cadastro do cliente (02), como o formulário manda; o envio normaliza (vazio vira `null`). */
+export interface ClientInput {
+  name: string;
+  trade_name: string | null;
+  phone: string | null;
+  document: string | null;
+  email: string | null;
+  notes: string | null;
+}
+
 /** Campos de um endereço do cliente (02). */
 export interface AddressInput {
   label: string | null;
@@ -105,14 +115,10 @@ export interface OfficeApi {
   acknowledgeSupplements(orderId: string, until: string, actor: PersonRef): Promise<number>;
 
   // ---------------------------------------------------------------- clientes (02)
-  createClient(input: {
-    id: string;
-    name: string;
-    phone: string | null;
-    notes: string | null;
-    address: AddressInput | null;
-  }): Promise<{ client_id: string; address_id: string | null }>;
-  updateClient(id: string, input: { name: string; phone: string | null; notes: string | null }): Promise<Client>;
+  createClient(
+    input: ClientInput & { id: string; address: AddressInput | null },
+  ): Promise<{ client_id: string; address_id: string | null }>;
+  updateClient(id: string, input: ClientInput): Promise<Client>;
   addAddress(target: { id: string; clientId: string }, input: AddressInput, makePrimary: boolean): Promise<string>;
   updateAddress(addressId: string, input: AddressInput): Promise<ClientAddress>;
   setPrimaryAddress(addressId: string): Promise<string>;

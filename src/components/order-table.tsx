@@ -1,6 +1,6 @@
 // Colunas prontas de O.S. para a DataTable (lista do escritório, dashboard, histórico do cliente).
 import { ORDER_PRIORITIES, ORDER_STATUSES } from '@/lib/enums';
-import { formatDateShort, formatOrderNumber } from '@/lib/format';
+import { clientLabel, formatDateShort, formatOrderNumber } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import {
@@ -54,7 +54,7 @@ export function orderColumns<T extends OrderRowData>({
           <span className={cn('font-medium leading-snug', o.status === 'cancelled' && 'text-muted-foreground')}>
             {o.title}
           </span>
-          <span className="text-xs text-muted-foreground">{o.client.name}</span>
+          <span className="text-xs text-muted-foreground">{clientLabel(o.client)}</span>
           {(o.overdue || (o.late_supplements_unseen ?? 0) > 0) && (
             <span className="mt-1 flex flex-wrap gap-1">
               {o.overdue && <OverdueBadge size="sm" />}
@@ -69,8 +69,8 @@ export function orderColumns<T extends OrderRowData>({
       header: t('ui.order.columns.client'),
       label: t('ui.order.columns.client'),
       hideBelow: 'lg',
-      sortValue: (o) => o.client.name,
-      cell: (o) => <span className="text-sm">{o.client.name}</span>,
+      sortValue: (o) => clientLabel(o.client),
+      cell: (o) => <span className="text-sm">{clientLabel(o.client)}</span>,
     },
     status: {
       id: 'status',

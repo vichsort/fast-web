@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { clientLabel } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import type { ClientWithOpenOrders } from './client';
 
@@ -27,7 +28,7 @@ export function ClientHeader({
     <PageHeader
       size="lg"
       back={<Link to="/office/clients" />}
-      title={c.name}
+      title={clientLabel(c)}
       meta={
         <>
           {deleted && <ToneBadge tone="muted" label={t('ui.badge.deleted')} />}

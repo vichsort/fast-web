@@ -77,16 +77,42 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"clients": {
+                },"client_private": {
                   Row: {
-                    "company_id": string,"created_at": string,"delete_reason": string | null,"deleted_at": string | null,"deleted_by": string | null,"id": string,"name": string,"notes": string | null,"phone": string | null
+                    "client_id": string,"company_id": string,"document": string | null,"email": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "company_id": string,"created_at"?: string,"delete_reason"?: string | null,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"name": string,"notes"?: string | null,"phone"?: string | null
+                    "client_id": string,"company_id": string,"document"?: string | null,"email"?: string | null
                   }
                   Update: {
-                    "company_id"?: string,"created_at"?: string,"delete_reason"?: string | null,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"name"?: string,"notes"?: string | null,"phone"?: string | null
+                    "client_id"?: string,"company_id"?: string,"document"?: string | null,"email"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_private_client_id_fkey"
+      columns: ["client_id"]
+isOneToOne: true
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_private_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "company_id": string,"created_at": string,"delete_reason": string | null,"deleted_at": string | null,"deleted_by": string | null,"id": string,"name": string,"notes": string | null,"phone": string | null,"trade_name": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"delete_reason"?: string | null,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"name": string,"notes"?: string | null,"phone"?: string | null,"trade_name"?: string | null
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"delete_reason"?: string | null,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"name"?: string,"notes"?: string | null,"phone"?: string | null,"trade_name"?: string | null
                   }
                   Relationships: [
                     {
@@ -617,7 +643,7 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: string[]
                            },
 "create_client":
-{ Args: { "p_address"?: Json,"p_company_id": string,"p_id": string,"p_name": string,"p_notes"?: string,"p_phone"?: string }; Returns: Record<string, unknown>
+{ Args: { "p_address"?: Json,"p_company_id": string,"p_document"?: string,"p_email"?: string,"p_id": string,"p_name": string,"p_notes"?: string,"p_phone"?: string,"p_trade_name"?: string }; Returns: Record<string, unknown>
                            },
 "create_order":
 { Args: { "p_assignee_ids"?: (string)[],"p_client_address_id"?: string,"p_client_id": string,"p_company_id": string,"p_due_date"?: string,"p_id": string,"p_instructions"?: string,"p_materials_notes"?: string,"p_priority"?: Database["public"]['Enums']["order_priority"],"p_service_type": Database["public"]['Enums']["service_type"],"p_title": string }; Returns: Record<string, unknown>
@@ -651,7 +677,8 @@ isOneToOne: false
 "id": string,
 "name": string,
 "notes": string | null,
-"phone": string | null
+"phone": string | null,
+"trade_name": string | null
             }
                           SetofOptions: {
         from: "*"

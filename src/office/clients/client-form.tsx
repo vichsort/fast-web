@@ -1,5 +1,5 @@
 // Formulários de cliente: cadastro completo (painel lateral, com endereço opcional), cadastro rápido (só nome e
-// telefone, do formulário da O.S.) e edição dos dados (02). React Hook Form + Zod, com o endereço de address-schema.ts.
+// telefone, do formulário da O.S.) e edição dos dados (02, com fantasia, CPF/CNPJ e email do R9). React Hook Form + Zod, com o endereço de address-schema.ts.
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
@@ -10,11 +10,11 @@ import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
-import { formatPhone } from '@/lib/format';
-import { requiredText } from '@/lib/forms';
+import { formatDocument, formatPhone } from '@/lib/format';
+import { optionalDocument, optionalEmail, requiredText } from '@/lib/forms';
 import { t } from '@/lib/i18n';
 import { LONG_TEXT_MAX, SHORT_TEXT_MAX } from '@/lib/input';
-import type { Client } from '@/lib/views';
+import type { ClientWithPrivate } from '@/lib/views';
 import { createClient, updateClient } from '../api';
 import { useOfficeAction } from '../session';
 import { useCreateId, useStayOpen } from '../shared';
@@ -23,12 +23,15 @@ import { type AddressDraft, addressSchema, draftToInput, emptyAddress } from './
 
 const clientSchema = z.object({
   name: requiredText(t('office.common.fieldRequired')),
+  trade_name: z.string(),
   phone: z.string(),
+  document: optionalDocument(t('office.clientForm.documentInvalid')),
+  email: optionalEmail(t('office.clientForm.emailInvalid')),
   notes: z.string(),
 });
 type ClientValues = z.infer<typeof clientSchema>;
 
-const emptyClient: ClientValues = { name: '', phone: '', notes: '' };
+const emptyClient: ClientValues = { name: '', trade_name: '', phone: '', document: '', email: '', notes: '' };
 
 // O endereço só conta com "cadastrar endereço" marcado; os erros de cada campo dele aparecem no AddressFields.
 const newClientSchema = clientSchema
@@ -40,11 +43,39 @@ const newClientSchema = clientSchema
   });
 type NewClientValues = z.infer<typeof newClientSchema>;
 
-/** Nome, telefone e observações, ligados ao formulário de quem os usa (FormProvider). */
-function ClientFields({ withNotes = true }: { withNotes?: boolean }) {
+/** Um campo de texto opcional do cadastro, com o erro de formato embaixo. */
+function OptionalField({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Field data-invalid={Boolean(error) || undefined}>
+      <FieldLabel htmlFor={id}>
+        {label} <span className="font-normal text-muted-foreground">{t('office.common.optional')}</span>
+      </FieldLabel>
+      {children}
+      {error && <FieldError>{error}</FieldError>}
+    </Field>
+  );
+}
+
+/**
+ * Nome, telefone e observações, ligados ao formulário de quem os usa (FormProvider). `full` acrescenta fantasia,
+ * CPF/CNPJ e email (o cadastro rápido da O.S. fica só com nome e telefone).
+ */
+function ClientFields({ withNotes = true, full = true }: { withNotes?: boolean; full?: boolean }) {
   const id = React.useId();
   const { register, setValue, formState } = useFormContext<ClientValues>();
   const nameError = formState.errors.name?.message;
+  const documentError = formState.errors.document?.message;
+  const emailError = formState.errors.email?.message;
   return (
     <FieldGroup className="gap-4">
       <Field data-invalid={Boolean(nameError) || undefined}>
@@ -59,6 +90,16 @@ function ClientFields({ withNotes = true }: { withNotes?: boolean }) {
         />
         {nameError && <FieldError>{nameError}</FieldError>}
       </Field>
+      {full && (
+        <OptionalField id={`${id}-trade-name`} label={t('office.clientForm.tradeName')}>
+          <Input
+            id={`${id}-trade-name`}
+            maxLength={SHORT_TEXT_MAX}
+            placeholder={t('office.clientForm.tradeNamePlaceholder')}
+            {...register('trade_name')}
+          />
+        </OptionalField>
+      )}
       <Field>
         <FieldLabel htmlFor={`${id}-phone`}>
           {t('office.clientForm.phone')}{' '}
@@ -76,6 +117,34 @@ function ClientFields({ withNotes = true }: { withNotes?: boolean }) {
           })}
         />
       </Field>
+      {full && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <OptionalField id={`${id}-document`} label={t('office.clientForm.document')} error={documentError}>
+            <Input
+              id={`${id}-document`}
+              maxLength={SHORT_TEXT_MAX}
+              inputMode="numeric"
+              placeholder={t('office.clientForm.documentPlaceholder')}
+              aria-invalid={Boolean(documentError) || undefined}
+              {...register('document', {
+                onBlur: (event: React.FocusEvent<HTMLInputElement>) =>
+                  event.target.value && setValue('document', formatDocument(event.target.value)),
+              })}
+            />
+          </OptionalField>
+          <OptionalField id={`${id}-email`} label={t('office.clientForm.email')} error={emailError}>
+            <Input
+              id={`${id}-email`}
+              maxLength={SHORT_TEXT_MAX}
+              type="email"
+              inputMode="email"
+              placeholder={t('office.clientForm.emailPlaceholder')}
+              aria-invalid={Boolean(emailError) || undefined}
+              {...register('email')}
+            />
+          </OptionalField>
+        </div>
+      )}
       {withNotes && (
         <Field>
           <FieldLabel htmlFor={`${id}-notes`}>
@@ -189,7 +258,7 @@ export function QuickClientDialog({
 
   const submit = form.handleSubmit(async ({ name, phone }) => {
     const result = await run(t('office.orderForm.quickClientAction'), () =>
-      createClient({ id, name, phone, notes: null, address: null }),
+      createClient({ id, name, phone, trade_name: null, document: null, email: null, notes: null, address: null }),
     );
     if (result.ok) onCreated(result.value.client_id);
     else stayOpen();
@@ -206,13 +275,13 @@ export function QuickClientDialog({
       onSubmit={() => submit()}
     >
       <FormProvider {...form}>
-        <ClientFields withNotes={false} />
+        <ClientFields withNotes={false} full={false} />
       </FormProvider>
     </FormDialog>
   );
 }
 
-/** Edição dos dados do cliente (update direto de nome, telefone e observações). */
+/** Edição dos dados do cliente (updates diretos de `clients` e `client_private`). */
 export function EditClientDialog({
   open,
   onOpenChange,
@@ -220,7 +289,7 @@ export function EditClientDialog({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  client: Client;
+  client: ClientWithPrivate;
 }) {
   const run = useOfficeAction();
   const [handleOpenChange, stayOpen] = useStayOpen(onOpenChange);
@@ -228,7 +297,14 @@ export function EditClientDialog({
   const { reset } = form;
   React.useEffect(() => {
     if (!open) return;
-    reset({ name: client.name, phone: client.phone ? formatPhone(client.phone) : '', notes: client.notes ?? '' });
+    reset({
+      name: client.name,
+      trade_name: client.trade_name ?? '',
+      phone: client.phone ? formatPhone(client.phone) : '',
+      document: formatDocument(client.private?.document),
+      email: client.private?.email ?? '',
+      notes: client.notes ?? '',
+    });
   }, [open, client, reset]);
 
   const submit = form.handleSubmit(async (values) => {
