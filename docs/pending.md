@@ -14,9 +14,9 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 
 | Item | Repo | O que fazer |
 | --- | --- | --- |
-| Preparo da carga (02) | backend | script que lê o CSV do ERP e gera o `p_rows` pelas [regras da carga](decisions.md#02-clientes), mais a lista do que não se confirmou para o usuário ler. Os dados reais ficam fora do repositório |
-| Importação de clientes (02) | backend | `import_clients(p_company_id, p_rows jsonb, p_dry_run boolean, p_skip_duplicates boolean default true)`, que valida todas as linhas (inclusive o [tamanho do texto](../../fast/docs/api.md#tamanho-do-texto)), mostra os possíveis duplicados (nome normalizado e telefone iguais, ou documento igual, no arquivo ou no banco) e os ignora por padrão, só devolve o resultado com `p_dry_run` e, sem ele, grava tudo ou nada. Cada linha traz nome, fantasia, telefone, documento, email, observações e os endereços (o primeiro vira principal). Formato de `p_rows` e da saída documentado no [02](../../fast/docs/modules/02-clients.md). Migration nova. Sem tela no front. Carga dos clientes em produção |
+| Preparo da carga (02) | backend | o script (`scripts/import-clients`) está feito. Falta rodá-lo de novo com o ViaCEP liberado, conferir os endereços confirmados, passar a lista de revisão ao usuário e aplicar as respostas dele no `p_rows`. Os dados reais ficam fora do repositório |
 | Empresa da Fast | backend | cadastrar a Fast e o owner dela direto no banco, como a MIG (a empresa de teste do roteiro, com o platform admin, em 2026-11-30); o owner convida o time |
+| Carga dos clientes (02) | backend | depois da empresa da Fast: `import_clients` com o `p_rows` final, primeiro com `p_dry_run`, como o owner da Fast ([02](../../fast/docs/modules/02-clients.md#import_clients--owner-manager)) |
 | Release 1 | os dois | `npm version major` (para `1.0.0`) nos dois repositórios ([README](../README.md#lançar)) e entrega à Fast |
 
 ## Bloqueado até o MVP
