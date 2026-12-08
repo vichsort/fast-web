@@ -7,6 +7,7 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 - **2026-11-24** — **Escopo travado até o MVP, por decisão do P.O.:** só se trabalha no que está em [pending.md](pending.md), na ordem das etapas. Pedido novo fora delas vai para "Bloqueado até o MVP" e não é implementado, nem por agente, nem "só uma coisinha". *Por quê:* os repositórios estão crescendo mais rápido que o produto; fechar o MVP vem antes de qualquer melhoria.
 - **2026-11-25** — **Etapas até o MVP refeitas pelo P.O.:** a análise do banco também procura melhoria de schema, e o diagrama vira o fechamento da etapa 2, sobre o banco já corrigido; entra a etapa dos casos de borda antes do deploy; celular e entrega viram etapas separadas. *Por quê:* entender e discutir o banco antes de desenhá-lo, e achar bug de banco enquanto as migrations ainda se editam no lugar.
 - **2026-11-30** — **Casos de borda lidos pelo P.O.:** os dois bugs do [edges.md](edges.md) são corrigidos antes do deploy; as outras 8 dúvidas ficam como estão, e o edges.md as lista como regra. *Por quê:* são raras e situacionais; resolvê-las atrasaria o MVP.
+- **2026-12-08** — **Entrega ampliada pelo P.O.:** o cliente ganha nome fantasia, CPF/CNPJ e email, no banco e nas telas, antes da carga. *Por quê:* a carga do ERP traz esses dados, que sem campo se perderiam; servem à busca do escritório.
 - **2026-11-24** — Docs enxutos: decisão vigente em uma ou duas linhas, sem histórico; o que o código ou o cabeçalho de um teste já diz não se repete em doc. *Por quê:* cada comportamento chegava a mexer em seis docs, e o mesmo fato vivia em três lugares.
 
 ## Front
@@ -108,7 +109,9 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 - **2026-11-06** — `p_id` gerado no front em toda criação; repetição com outro dono é `forbidden`. *Por quê:* resposta perdida com retry não duplica; não é a mesma chamada.
 - **2026-11-04** — Vários endereços por cliente, opcionais na criação; excluir o principal não promove outro. *Por quê:* confirmado pela Fast; cadastro rápido; escolher o novo principal é do escritório.
 - **2026-11-25** — O técnico lê as observações do cliente (`clients.notes`). *Por quê:* elas servem ao campo (acesso, interfone, cuidados).
-- **2026-11-06** — `import_clients` depois do primeiro deploy, com o formato do CSV real da Fast. *Por quê:* o CSV ainda não chegou.
+- **2026-12-08** — Nome fantasia em `clients.trade_name`, que o técnico lê como "Fantasia (Razão)"; CPF/CNPJ (só dígitos) e email em `client_private`, lida só por owner e manager. *Por quê:* o RLS é por linha; em `clients`, o documento iria para o celular do técnico.
+- **2026-12-08** — Carga do ERP: só status `A`, sem o "AO CONSUMIDOR"; cadastros com a mesma raiz de CNPJ viram um cliente (com o CNPJ da matriz) e cada filial vira um endereço com apelido "Filial - CNPJ …"; o primeiro telefone vai para `phone`, os outros para as observações. *Por quê:* filiais são a mesma empresa; o sistema tem um telefone por cliente.
+- **2026-12-08** — Na carga só entra endereço confirmado nos Correios (ViaCEP), com os nomes oficiais, e telefone corrigido só por regra fixa (o 9 do celular, o zero à esquerda). O resto vai para uma lista que o usuário lê; o que ficar sem resposta entra sem endereço, com o endereço do ERP nas observações. *Por quê:* o CEP do ERP é genérico ou reaproveitado em metade dos ativos e a cidade, obrigatória, não existe lá; endereço errado manda o técnico ao lugar errado.
 
 ### 03 Ordens de serviço
 
