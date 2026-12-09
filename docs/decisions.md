@@ -9,6 +9,7 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 - **2026-11-30** — **Casos de borda lidos pelo P.O.:** os dois bugs do [edges.md](edges.md) são corrigidos antes do deploy; as outras 8 dúvidas ficam como estão, e o edges.md as lista como regra. *Por quê:* são raras e situacionais; resolvê-las atrasaria o MVP.
 - **2026-12-08** — **Entrega ampliada pelo P.O.:** o cliente ganha nome fantasia, CPF/CNPJ e email, no banco e nas telas, antes da carga. *Por quê:* a carga do ERP traz esses dados, que sem campo se perderiam; servem à busca do escritório.
 - **2026-12-09** — **Entrega ampliada pelo P.O.:** o ícone do app passa a ser o escudo novo da Fast, antes do `1.0.0`. *Por quê:* chegou a logo nova, que sem o slogan se lê em 48 px; antes da entrega, nenhum celular fica com o ícone antigo instalado.
+- **2026-12-09** — **`1.0.0` antes da carga dos clientes, pelo P.O.:** os dois repositórios sobem para `1.0.0` com a base da Fast limpa dos testes (O.S. e clientes; ficam as contas). *Por quê:* o time instala já a versão de entrega; a carga entra depois numa base vazia, sem esperar o release.
 - **2026-11-24** — Docs enxutos: decisão vigente em uma ou duas linhas, sem histórico; o que o código ou o cabeçalho de um teste já diz não se repete em doc. *Por quê:* cada comportamento chegava a mexer em seis docs, e o mesmo fato vivia em três lugares.
 
 ## Front

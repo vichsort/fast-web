@@ -8,7 +8,7 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 
 | # | Etapa | Termina quando |
 | --- | --- | --- |
-| 7 | [Entrega](#7-entrega) | clientes carregados, versão `1.0.0` entregue à Fast: **MVP fechado** |
+| 7 | [Entrega](#7-entrega) | clientes carregados (a `1.0.0` saiu em 2026-12-09): **MVP fechado** |
 
 ## 7. Entrega
 
@@ -16,7 +16,6 @@ Item feito sai daqui no mesmo commit do código (o histórico fica no git).
 | --- | --- | --- |
 | Preparo da carga (02) | backend | o script (`scripts/import-clients`) está feito. Falta rodá-lo de novo com o ViaCEP liberado, conferir os endereços confirmados, passar a lista de revisão ao usuário e aplicar as respostas dele no `p_rows`. Os dados reais ficam fora do repositório |
 | Carga dos clientes (02) | backend | depois da empresa da Fast: `import_clients` com o `p_rows` final, primeiro com `p_dry_run`, como o owner da Fast ([02](../../fast/docs/modules/02-clients.md#import_clients--owner-manager)) |
-| Release 1 | os dois | `npm version major` (para `1.0.0`) nos dois repositórios ([README](../README.md#lançar)) e entrega à Fast |
 
 ## Bloqueado até o MVP
 
