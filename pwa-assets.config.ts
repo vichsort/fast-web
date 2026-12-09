@@ -6,9 +6,9 @@ export default defineConfig({
   headLinkOptions: { preset: '2023' },
   preset: {
     ...minimal2023Preset,
-    // Maskable e apple com fundo da marca: o Android recorta o ícone num círculo ou "squircle".
-    maskable: { ...minimal2023Preset.maskable, padding: 0.3, resizeOptions: { background: '#1a57ad' } },
-    apple: { ...minimal2023Preset.apple, padding: 0.3, resizeOptions: { background: '#1a57ad' } },
+    // Maskable e apple com fundo preto, o do escudo: o Android recorta o ícone num círculo ou "squircle".
+    maskable: { ...minimal2023Preset.maskable, padding: 0.3, resizeOptions: { background: '#000000' } },
+    apple: { ...minimal2023Preset.apple, padding: 0.3, resizeOptions: { background: '#000000' } },
   },
   images: ['public/logo.svg'],
 });

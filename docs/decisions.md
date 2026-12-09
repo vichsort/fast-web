@@ -8,6 +8,7 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 - **2026-11-25** — **Etapas até o MVP refeitas pelo P.O.:** a análise do banco também procura melhoria de schema, e o diagrama vira o fechamento da etapa 2, sobre o banco já corrigido; entra a etapa dos casos de borda antes do deploy; celular e entrega viram etapas separadas. *Por quê:* entender e discutir o banco antes de desenhá-lo, e achar bug de banco enquanto as migrations ainda se editam no lugar.
 - **2026-11-30** — **Casos de borda lidos pelo P.O.:** os dois bugs do [edges.md](edges.md) são corrigidos antes do deploy; as outras 8 dúvidas ficam como estão, e o edges.md as lista como regra. *Por quê:* são raras e situacionais; resolvê-las atrasaria o MVP.
 - **2026-12-08** — **Entrega ampliada pelo P.O.:** o cliente ganha nome fantasia, CPF/CNPJ e email, no banco e nas telas, antes da carga. *Por quê:* a carga do ERP traz esses dados, que sem campo se perderiam; servem à busca do escritório.
+- **2026-12-09** — **Entrega ampliada pelo P.O.:** o ícone do app passa a ser o escudo novo da Fast, antes do `1.0.0`. *Por quê:* chegou a logo nova, que sem o slogan se lê em 48 px; antes da entrega, nenhum celular fica com o ícone antigo instalado.
 - **2026-11-24** — Docs enxutos: decisão vigente em uma ou duas linhas, sem histórico; o que o código ou o cabeçalho de um teste já diz não se repete em doc. *Por quê:* cada comportamento chegava a mexer em seis docs, e o mesmo fato vivia em três lugares.
 
 ## Front
@@ -22,7 +23,7 @@ Só as vigentes, com o porquê curto, por assunto; o histórico (inclusive o que
 - **2026-11-19** — Um pedaço do build por área (`pages.ts` com `lazyRouteComponent`); bibliotecas em grupos próprios (`codeSplitting.groups`). Pedaço que sumiu num deploy faz o TanStack Router recarregar a página uma vez. *Por quê:* o técnico em 2G não baixa o escritório, e o hash das bibliotecas não muda a cada deploy.
 - **2026-11-24** — Cabeçalhos de segurança gerados no build como `dist/_headers` ([`security-headers.ts`](../src/lib/security-headers.ts)), com a origem do Supabase de cada build; o `vite preview` serve os mesmos. Zod com `jitless` (a CSP barra eval). *Por quê:* a CSP depende do build, e os E2E quebram se ela barrar o app.
 - **2026-11-30** — Dependências dos dois repositórios em versão exata, na mais recente da versão principal atual; versão principal nova só depois do MVP. CLI do Supabase como dependência do backend, na 3.x. *Por quê:* os dois PCs instalam o mesmo; a versão principal nova pode pedir mudança de código; o CLI 2.x gera o `database.types.ts` em outro formato.
-- **2026-11-24** — Ícone do app é a marca provisória (`public/logo.svg`, ícones gerados no build); a logo da Fast fica em `docs/assets/`, fora do precache. *Por quê:* o escudo da Fast vira borrão em 48 px, e no `public/` cada técnico baixaria 272 KB sem uso.
+- **2026-12-09** — Ícone do app é o escudo da Fast sem o slogan (`public/logo.svg`, ícones gerados no build, maskable e apple com fundo preto); a logo completa fica em `docs/assets/`, fora do precache. *Por quê:* "Segurança Privada" vira borrão em 48 px, e "FAST" ainda se lê em 32 px.
 
 ### Telas (as duas interfaces)
 
