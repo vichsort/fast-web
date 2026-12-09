@@ -41,7 +41,9 @@ test('fuso do navegador em outro dia: o prazo e o atraso seguem o fuso da empres
     await expect(page.getByText(formatDate(dueAt, COMPANY_ZONE), { exact: true })).toBeVisible();
     await expect(page.getByText(t('ui.badge.overdue'))).toHaveCount(overdue ? 1 : 0);
   }
-  // No fuso do navegador, o mesmo prazo cairia em outro dia: a tela acima não o usou.
+  // No fuso do navegador, o mesmo prazo sairia diferente: a tela acima não o usou. 17 h à frente, muda a data
+  // ("hoje" nos dois); 8 h atrás, a data é a mesma e muda o dia relativo ("amanhã" no lugar de "hoje").
   const { dueAt } = await serverOrder(today.id);
-  expect(formatDate(dueAt ?? '', browserZone)).not.toBe(formatDate(dueAt ?? '', COMPANY_ZONE));
+  const shown = (zone: string) => [formatDate(dueAt ?? '', zone), formatDue(dueAt ?? '', zone)];
+  expect(shown(browserZone)).not.toEqual(shown(COMPANY_ZONE));
 });
